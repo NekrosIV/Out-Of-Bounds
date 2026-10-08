@@ -68,6 +68,40 @@ const postCollection = defineCollection({
   }),
 });
 
+const projectImage = z.object({
+  src: z.string().regex(/^\/media\/[a-z0-9][a-z0-9._-]*\.(png|jpg|jpeg|webp)$/),
+  alt: z.string().min(1),
+  caption: z.string().optional(),
+});
+
+const projects = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: 'src/data/projects',
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: z.object({
+    projectId: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    lang: z.enum(['fr', 'en']),
+    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    title: z.string().min(1),
+    description: z.string().min(1),
+    context: z.string().min(1),
+    need: z.string().min(1),
+    features: z.array(z.string().min(1)).min(1),
+    technologies: z.array(z.string().min(1)).min(1),
+    challenges: z.array(z.string().min(1)).min(1),
+    published: z.boolean().default(false),
+    featured: z.boolean().default(false),
+    order: z.number().int().default(100),
+    cover: projectImage.optional(),
+    gallery: z.array(projectImage).default([]),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
+  }),
+});
+
 export const collections = {
   post: postCollection,
+  projects,
 };
