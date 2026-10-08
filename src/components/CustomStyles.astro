@@ -10,19 +10,21 @@
     --aw-font-serif: var(--font-inter);
     --aw-font-heading: var(--font-inter);
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-primary: rgb(48 48 48);
+    --aw-color-secondary: rgb(72 72 72);
+    --aw-color-accent: rgb(102 102 102);
+    --aw-color-link: rgb(48 48 48);
 
-    --aw-color-text-heading: rgb(0 0 0);
-    --aw-color-text-default: rgb(16 16 16);
-    --aw-color-text-muted: rgb(16 16 16 / 66%);
-    --aw-color-bg-page: rgb(255 255 255);
+    --aw-color-text-heading: rgb(24 24 24);
+    --aw-color-text-default: rgb(48 48 48);
+    --aw-color-text-muted: rgb(94 94 94);
+    --aw-color-bg-page: rgb(245 245 243);
 
-    --aw-color-bg-page-dark: rgb(8 9 10);
+    --aw-color-bg-page-dark: rgb(24 24 24);
 
     ::selection {
-      background-color: lavender;
+      background-color: rgb(48 48 48);
+      color: rgb(245 245 243);
     }
   }
 
@@ -31,18 +33,27 @@
     --aw-font-serif: var(--font-inter);
     --aw-font-heading: var(--font-inter);
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-primary: rgb(208 208 208);
+    --aw-color-secondary: rgb(184 184 184);
+    --aw-color-accent: rgb(208 208 208);
+    --aw-color-link: rgb(208 208 208);
 
-    --aw-color-text-heading: rgb(247, 248, 248);
-    --aw-color-text-default: rgb(229 236 246);
-    --aw-color-text-muted: rgb(229 236 246 / 66%);
-    --aw-color-bg-page: rgb(8 9 10);
+    --aw-color-text-heading: rgb(245 245 243);
+    --aw-color-text-default: rgb(208 208 208);
+    --aw-color-text-muted: rgb(184 184 184);
+    --aw-color-bg-page: rgb(24 24 24);
 
     ::selection {
-      background-color: black;
-      color: snow;
+      background-color: rgb(208 208 208);
+      color: rgb(24 24 24);
     }
+  }
+
+  /* Use graphite foregrounds on the theme's light primary surfaces. */
+  .dark .btn-primary,
+  .dark [class*='bg-primary'][class*='text-white'],
+  .dark [class*='bg-secondary'][class*='text-white'],
+  .dark [class*='bg-white'][class*='text-primary']:not([class*='dark:bg-slate-']) {
+    color: var(--aw-color-bg-page-dark);
   }
 </style>

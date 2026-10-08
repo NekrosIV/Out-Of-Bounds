@@ -1,5 +1,5 @@
 site:
-  name: AstroWind
+  name: Out of Bounds
   site: 'http://localhost:4321'
   base: '/'
   trailingSlash: false
@@ -9,22 +9,20 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: AstroWind
-    template: '%s — AstroWind'
-  description: "\U0001F680 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs."
+    default: Out of Bounds
+    template: '%s — Out of Bounds'
+  description: Out of Bounds is a computing association where people learn by building practical projects, share knowledge, and create useful applications.
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: AstroWind
+    site_name: Out of Bounds
     images:
       - url: '~/assets/images/default.png'
         width: 1200
         height: 628
     type: website
   twitter:
-    handle: '@arthelokyo'
-    site: '@arthelokyo'
     cardType: summary_large_image
 
 i18n:
