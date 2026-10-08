@@ -1,0 +1,121 @@
+{
+  "hero": {
+    "eyebrow": "OUT OF BOUNDS · ASSOCIATION INFORMATIQUE",
+    "title": "Apprendre en créant.",
+    "description": "L’informatique prend tout son sens lorsqu’on transforme des idées en projets concrets. Ensemble, nous apprenons, partageons et construisons.",
+    "cta": "Découvrir nos projets"
+  },
+  "about": {
+    "eyebrow": "01 / LE COLLECTIF",
+    "title": "Un collectif animé par la curiosité",
+    "description": "Out of Bounds réunit des personnes intéressées par les différents domaines de l’informatique. Étudiants, passionnés de développement : nous avançons ensemble, en confrontant nos idées à la pratique. Au-delà d’un langage, nous cherchons à comprendre toutes les étapes qui donnent vie à une application utile."
+  },
+  "approach": {
+    "title": "La pratique comme point de départ.",
+    "items": [
+      {
+        "title": "Apprendre",
+        "description": "Explorer des technologies, poser des questions et comprendre comment fonctionnent les applications, de l’interface aux données."
+      },
+      {
+        "title": "Construire",
+        "description": "Partir d’un besoin concret, concevoir une solution et relier les différentes pièces d’une application complète."
+      },
+      {
+        "title": "Partager",
+        "description": "Échanger nos connaissances, expliquer nos choix et progresser collectivement à chaque étape d’un projet."
+      }
+    ]
+  },
+  "projects": {
+    "title": "Des idées devenues projets",
+    "description": "Des besoins concrets, des choix techniques et beaucoup d’apprentissage. Découvrez les réalisations de l’association et ce qu’elles nous apprennent.",
+    "empty": "Les présentations de nos réalisations sont en cours de préparation. Elles seront disponibles après validation par l’association.",
+    "viewAll": "Toutes les réalisations",
+    "readMore": "Explorer le projet"
+  },
+  "contact": {
+    "title": "Restons en contact",
+    "description": "L’échange fait partie de notre démarche. Retrouvez ici les moyens de suivre la vie du collectif et de nous joindre.",
+    "empty": "Nos coordonnées officielles seront ajoutées ici dès leur confirmation."
+  },
+  "nav": {
+    "home": "Accueil",
+    "about": "L’association",
+    "approach": "Notre démarche",
+    "projects": "Projets",
+    "contact": "Contact"
+  },
+  "footer": {
+    "tagline": "Apprendre. Partager. Construire.",
+    "legal": "Mentions légales",
+    "privacy": "Confidentialité"
+  },
+  "labels": {
+    "draft": "Brouillon — aperçu local, contenu à valider",
+    "context": "Le contexte",
+    "need": "Le besoin initial",
+    "features": "Les domaines fonctionnels",
+    "gallery": "Un regard sur l’application",
+    "technology": "Les technologies",
+    "challenges": "Défis et apprentissages",
+    "back": "Retour aux projets",
+    "otherProjects": "À découvrir aussi",
+    "noImages": "Les captures seront ajoutées après validation. Aucun écran de l’application n’est présenté ici.",
+    "skip": "Aller au contenu",
+    "menu": "Ouvrir ou fermer le menu",
+    "navigation": "Navigation principale",
+    "language": "Lire en anglais",
+    "preview": "Version locale de travail · textes à valider avant mise en ligne"
+  },
+  "seo": {
+    "title": "Apprendre en créant",
+    "description": "Out of Bounds, association informatique : apprendre par la pratique, partager les connaissances et construire des applications utiles ensemble."
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "description": "Informations sur l’éditeur du site Out of Bounds. Document préparatoire à compléter avant mise en ligne.",
+    "notice": "Document préparatoire non validé juridiquement. Les informations suivantes doivent être complétées et vérifiées avant toute publication du site.",
+    "sections": [
+      {
+        "title": "Éditeur",
+        "text": "Out of Bounds est une association informatique. La dénomination juridique complète, le siège social, les identifiants applicables et les coordonnées officielles restent à renseigner."
+      },
+      {
+        "title": "Responsabilité de publication",
+        "text": "L’identité et la qualité du responsable de publication doivent être fournies par l’association."
+      },
+      {
+        "title": "Hébergement",
+        "text": "L’hébergement n’est pas encore confirmé. Les informations légales de l’hébergeur retenu seront ajoutées avant la mise en ligne."
+      },
+      {
+        "title": "Contenus et droits",
+        "text": "Les droits sur les textes, logos et captures doivent être vérifiés par l’association. Le socle technique utilise AstroWind ; ses notices de licence sont conservées dans le dépôt."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "description": "Fonctionnement du site Out of Bounds en matière de confidentialité. Document préparatoire.",
+    "notice": "Document préparatoire à faire valider avant mise en ligne, notamment après le choix de l’hébergement et des coordonnées de contact.",
+    "sections": [
+      {
+        "title": "Un site de consultation",
+        "text": "Cette version du site ne propose ni compte public ni formulaire de contact. Elle n’intègre aucun outil de mesure d’audience ou de suivi publicitaire. Les polices sont servies avec le site."
+      },
+      {
+        "title": "Données techniques de l’hébergement",
+        "text": "Les éventuels journaux techniques, leurs finalités, leurs durées de conservation et les garanties du prestataire devront être précisés une fois l’hébergeur choisi."
+      },
+      {
+        "title": "Liens externes et contact",
+        "text": "Les liens externes éventuellement configurés mènent à des services disposant de leurs propres règles. Les modalités de traitement des demandes adressées à l’association restent à définir."
+      },
+      {
+        "title": "Exercer ses droits",
+        "text": "Le point de contact officiel et les modalités d’exercice des droits applicables doivent encore être renseignés par l’association."
+      }
+    ]
+  }
+}

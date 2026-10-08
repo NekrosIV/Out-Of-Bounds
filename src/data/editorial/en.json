@@ -1,0 +1,111 @@
+{
+  "hero": {
+    "eyebrow": "OUT OF BOUNDS · COMPUTING ASSOCIATION",
+    "title": "Learn by creating.",
+    "description": "Computing comes to life when ideas become real projects. Together, we learn, share knowledge and build useful applications.",
+    "cta": "Discover our projects"
+  },
+  "about": {
+    "eyebrow": "01 / THE COLLECTIVE",
+    "title": "A collective driven by curiosity",
+    "description": "Out of Bounds brings together people interested in different areas of computing. Students and development enthusiasts learn together by putting ideas into practice. Beyond any single language, we explore every step involved in bringing a useful application to life."
+  },
+  "approach": {
+    "title": "Practice is our starting point.",
+    "items": [
+      {
+        "title": "Learn",
+        "description": "Explore technologies, ask questions and understand how applications work, from interfaces to data."
+      },
+      {
+        "title": "Build",
+        "description": "Start with a concrete need, design a solution and connect the different parts of a complete application."
+      },
+      {
+        "title": "Share",
+        "description": "Exchange knowledge, explain our choices and move forward together at every stage of a project."
+      }
+    ]
+  },
+  "projects": {
+    "title": "Ideas turned into projects",
+    "description": "Real needs, technical choices and plenty of learning. Explore the association’s work and what we learn along the way.",
+    "empty": "We are preparing the presentations of our work. They will be available once the association has reviewed them.",
+    "viewAll": "All projects",
+    "readMore": "Explore the project"
+  },
+  "contact": {
+    "title": "Let’s stay in touch",
+    "description": "Conversation is part of how we learn. This is where you will find ways to follow the collective and get in touch.",
+    "empty": "Our official contact details will appear here once confirmed."
+  },
+  "nav": { "home": "Home", "about": "About", "approach": "Our approach", "projects": "Projects", "contact": "Contact" },
+  "footer": { "tagline": "Learn. Share. Build.", "legal": "Legal notice", "privacy": "Privacy" },
+  "labels": {
+    "draft": "Draft — local preview, pending review",
+    "context": "The context",
+    "need": "The initial need",
+    "features": "Functional areas",
+    "gallery": "A look at the application",
+    "technology": "The technologies",
+    "challenges": "Challenges and learning",
+    "back": "Back to projects",
+    "otherProjects": "Explore another project",
+    "noImages": "Screenshots will be added after review. No application screen is shown here.",
+    "skip": "Skip to content",
+    "menu": "Open or close the menu",
+    "navigation": "Main navigation",
+    "language": "Read in French",
+    "preview": "Local working version · copy must be reviewed before launch"
+  },
+  "seo": {
+    "title": "Learn by creating",
+    "description": "Out of Bounds is a computing association: learning through practice, sharing knowledge and building useful applications together."
+  },
+  "legal": {
+    "title": "Legal notice",
+    "description": "Information about the publisher of the Out of Bounds website. Working document to complete before launch.",
+    "notice": "This is a working document, not a legally approved notice. The following information must be completed and checked before the website is published.",
+    "sections": [
+      {
+        "title": "Publisher",
+        "text": "Out of Bounds is a computing association. Its full legal name, registered address, applicable registration details and official contact information remain to be provided."
+      },
+      {
+        "title": "Publication responsibility",
+        "text": "The association must provide the identity and capacity of the person responsible for publication."
+      },
+      {
+        "title": "Hosting",
+        "text": "Hosting has not yet been confirmed. The selected provider’s legal information will be added before launch."
+      },
+      {
+        "title": "Content and rights",
+        "text": "The association must verify rights to the copy, logos and screenshots. The technical foundation uses AstroWind; its licence notices are retained in the repository."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy",
+    "description": "How the Out of Bounds website approaches privacy. Working document.",
+    "notice": "This working document must be reviewed before launch, particularly after hosting and contact details are confirmed.",
+    "sections": [
+      {
+        "title": "A website for reading",
+        "text": "This version offers neither public accounts nor contact forms. It includes no audience analytics or advertising trackers. Fonts are served with the website."
+      },
+      {
+        "title": "Technical hosting data",
+        "text": "Any technical logs, their purposes, retention periods and provider safeguards must be specified once the hosting provider has been chosen."
+      },
+      {
+        "title": "External links and contact",
+        "text": "Any configured external links lead to services with their own policies. How the association handles incoming enquiries remains to be defined."
+      },
+      {
+        "title": "Exercising your rights",
+        "text": "The association must still provide its official contact point and the process for exercising applicable rights."
+      }
+    ]
+  }
+}
