@@ -1,0 +1,17 @@
+---
+import ProjectList from '~/components/ProjectList.astro';
+import LegalPage from '~/components/LegalPage.astro';
+import { locales, listPath, legalPath } from '~/data/site';
+export function getStaticPaths() {
+  return locales.flatMap((lang) => [
+    { params: { lang, section: listPath(lang).split('/')[2] }, props: { lang, kind: 'projects' as const } },
+    ...(['legal', 'privacy'] as const).map((kind) => ({
+      params: { lang, section: legalPath(lang, kind).split('/')[2] },
+      props: { lang, kind },
+    })),
+  ]);
+}
+const { lang, kind } = Astro.props;
+---
+
+{kind === 'projects' ? <ProjectList lang={lang} /> : <LegalPage lang={lang} kind={kind} />}
