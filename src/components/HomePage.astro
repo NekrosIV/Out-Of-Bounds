@@ -30,13 +30,13 @@ const icons = ['tabler:book-2', 'tabler:stack-2', 'tabler:users'];
     actions={[{ text: t.hero.cta, href: listPath(lang), variant: 'primary', icon: 'tabler:arrow-up-right' }]}
   >
     <div slot="bg" class="hero-geometry">
-      <span class="hero-geometry__coordinate">48°51′24″N<br />2°21′08″E</span>
+      <span class="hero-geometry__coordinate">OOB / 01<br />STUDY SHEET</span>
       <span class="hero-geometry__orbit"></span>
       <span class="hero-geometry__cross"></span>
     </div>
     <div slot="image" class="hero-artwork">
       <span class="hero-artwork__word" aria-hidden="true">OUT<br />OF<br />BOUNDS</span>
-      <span class="hero-artwork__stamp">EST. / CURIOSITÉ</span>
+      <span class="hero-artwork__stamp">{lang === 'fr' ? 'FAIT DE CURIOSITÉ' : 'MADE OF CURIOSITY'}</span>
     </div>
   </Hero>
   <div class="manifesto-caption" aria-hidden="true">
