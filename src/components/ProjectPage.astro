@@ -24,17 +24,55 @@ if (p.published && translation) alternates.push({ lang: translation.data.lang, p
   alternatePath={translation ? projectPath(translation) : listPath(otherLocale(p.lang))}
   alternates={alternates}
 >
-  <div class="page-intro">
-    <div class="oob-container">
-      <a class="text-link" href={listPath(p.lang)}>← {t.labels.back}</a>
-      <h1>{p.title}</h1><p class="section-description">{p.description}</p>
-      <ul class="badges" aria-label={t.labels.technology}>{p.technologies.map((tech) => <li>{tech}</li>)}</ul>
-      {!p.published && <p class="draft-label">{t.labels.draft}</p>}
-      {p.cover && <img src={p.cover.src} alt={p.cover.alt} width="1200" height="675" class="mt-8 w-full h-auto" />}
+  <div class="project-masthead" data-project={p.projectId}>
+    <div class="oob-container project-masthead__inner">
+      <div class="project-masthead__topline">
+        <a class="text-link" href={listPath(p.lang)}>← {t.labels.back}</a><span class="project-masthead__ref"
+          >OOB / {String(p.order).padStart(2, '0')} — {p.lang.toUpperCase()}</span
+        >
+      </div>
+      <div class="project-masthead__body">
+        <div class="project-masthead__title-block">
+          <p class="eyebrow">{p.lang === 'fr' ? 'NOTE DE PROJET' : 'FIELD NOTE'} / {p.projectId}</p><h1>
+            {p.title}<span aria-hidden="true">.</span>
+          </h1><p class="section-description">
+            {p.description}
+          </p>
+        </div>
+        <div class="project-masthead__meta">
+          <span class="project-masthead__meta-label">{t.labels.technology}</span><ul class="badges">
+            {p.technologies.map((tech) => <li>{tech}</li>)}
+          </ul>{!p.published && <p class="draft-label">{t.labels.draft}</p>}
+        </div>
+      </div>
+      {
+        p.cover ? (
+          <figure class="project-masthead__cover">
+            <>
+              <img src={p.cover.src} alt={p.cover.alt} width="1200" height="675" />
+              <figcaption>
+                {p.title} / {t.labels.gallery}
+              </figcaption>
+            </>
+          </figure>
+        ) : (
+          <div class="project-masthead__plate" aria-hidden="true">
+            <>
+              <span class="project-masthead__plate-letter">{p.title.slice(0, 1)}</span>
+              <span class="project-masthead__plate-label">
+                OUT OF BOUNDS
+                <br />
+                PROJECT FILE / {String(p.order).padStart(2, '0')}
+              </span>
+              <span class="project-masthead__plate-line" />
+            </>
+          </div>
+        )
+      }
     </div>
   </div>
   <div class="oob-section oob-container project-detail">
-    <div>
+    <div class="project-detail__story">
       <h2>{t.labels.context}</h2><p>{p.context}</p><h2>{t.labels.need}</h2><p>{p.need}</p><div
         class="project-prose mt-8"
       >
@@ -42,6 +80,7 @@ if (p.published && translation) alternates.push({ lang: translation.data.lang, p
       </div>
     </div>
     <aside class="project-sidebar">
+      <p class="project-sidebar__eyebrow">{p.lang === 'fr' ? 'REPÈRES DU PROJET' : 'PROJECT OVERVIEW'}</p>
       <h2>{t.labels.features}</h2><ul>{p.features.map((feature) => <li>{feature}</li>)}</ul><h2>
         {t.labels.technology}
       </h2><ul class="badges">{p.technologies.map((tech) => <li>{tech}</li>)}</ul><h2>{t.labels.challenges}</h2><ul>
