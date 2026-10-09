@@ -1,6 +1,7 @@
 ---
 import { projectPath, type Project } from '~/data/projects';
 import { getEditorial, type Locale } from '~/data/site';
+import ProjectPlaceholder from '~/components/ProjectPlaceholder.astro';
 interface Props {
   projects: Project[];
   lang: Locale;
@@ -11,17 +12,18 @@ const t = getEditorial(lang);
 
 {
   projects.length ? (
-    <div class="project-grid">
+    <div class:list={['project-grid', { 'project-grid--single': projects.length === 1 }]}>
       {projects.map((project) => (
-        <article
-          class:list={['project-card', { 'project-card--featured': project.data.featured }]}
-          data-project={project.data.projectId}
-        >
+        <article class="project-card" data-project={project.data.projectId}>
           <div class="project-cover">
             {project.data.cover ? (
               <img src={project.data.cover.src} alt={project.data.cover.alt} width="1200" height="675" loading="lazy" />
             ) : (
-              <div class="project-cover__composition" aria-hidden="true">
+              <div
+                class:list={['project-cover__composition', `project-cover__composition--${project.data.projectId}`]}
+                aria-hidden="true"
+              >
+                <ProjectPlaceholder projectId={project.data.projectId} order={project.data.order} />
                 <span class="project-cover__kicker">
                   OUT OF BOUNDS / PROJECT {String(project.data.order).padStart(2, '0')}
                 </span>
