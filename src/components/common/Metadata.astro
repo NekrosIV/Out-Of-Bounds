@@ -1,114 +1,44 @@
 ---
-import merge from 'lodash.merge';
-import { SEO } from 'astro-seo';
-
-import type { SEOProps } from 'astro-seo';
-
-import { SITE, METADATA, I18N } from 'astrowind:config';
-import type { MetaData, MetaDataOpenGraph } from '~/types';
-import { getCanonical } from '~/utils/permalinks';
-
-import { adaptOpenGraphImages } from '~/utils/images';
-
+import { SITE, METADATA } from 'astrowind:config';
+import type { MetaData } from '~/types';
+import logo from '~/assets/images/logo.png';
 export interface Props extends MetaData {
   dontUseTitleTemplate?: boolean;
 }
-
 const {
-  title,
+  title = METADATA.title?.default,
+  description = METADATA.description,
   ignoreTitleTemplate = false,
-  canonical = String(getCanonical(String(Astro.url.pathname))),
   robots = {},
-  description,
   openGraph = {},
-  twitter = {},
 } = Astro.props;
-
-const mergedOg: MetaDataOpenGraph = merge(
-  {
-    url: canonical,
-    siteName: SITE?.name,
-    images: [],
-    locale: I18N?.language || 'en',
-    type: 'website',
-  },
-  METADATA?.openGraph,
-  { url: canonical, ...openGraph }
-);
-
-const adaptedOg = await adaptOpenGraphImages(mergedOg, Astro.site);
-
-const firstImage = adaptedOg?.images?.[0];
-
-function buildOpenGraph(og: MetaDataOpenGraph): SEOProps['openGraph'] | undefined {
-  if (!og) return undefined;
-
-  const imageUrl = firstImage?.url || '';
-  if (!imageUrl) return undefined;
-
-  return {
-    basic: {
-      title: title || METADATA?.title?.default || '',
-      type: og.type || 'website',
-      image: imageUrl,
-      url: og.url,
-    },
-    optional: {
-      description: description || METADATA?.description,
-      locale: og.locale,
-      siteName: og.siteName,
-    },
-    image: {
-      url: imageUrl,
-      width: firstImage?.width,
-      height: firstImage?.height,
-      alt: title || METADATA?.title?.default || '',
-    },
-    ...(og.type === 'article' && og.article ? { article: og.article } : {}),
-  };
-}
-
-const mergedTwitter = merge(
-  {
-    card: (adaptedOg?.images?.length ? 'summary_large_image' : 'summary') as 'summary_large_image' | 'summary',
-  },
-  METADATA?.twitter
-    ? {
-        card: METADATA.twitter.cardType as 'summary_large_image' | 'summary' | undefined,
-        site: METADATA.twitter.site,
-        creator: METADATA.twitter.handle,
-      }
-    : {},
-  twitter
-    ? {
-        card: twitter.cardType as 'summary_large_image' | 'summary' | undefined,
-        site: twitter.site,
-        creator: twitter.handle,
-      }
-    : {}
-);
-
-const seoProps: SEOProps = {
-  title: title || METADATA?.title?.default || '',
-  titleTemplate: ignoreTitleTemplate ? '%s' : METADATA?.title?.template || '%s',
-  canonical: canonical,
-  noindex:
-    typeof robots?.index !== 'undefined'
-      ? !robots.index
-      : typeof METADATA?.robots?.index !== 'undefined'
-        ? !METADATA.robots.index
-        : true,
-  nofollow:
-    typeof robots?.follow !== 'undefined'
-      ? !robots.follow
-      : typeof METADATA?.robots?.follow !== 'undefined'
-        ? !METADATA.robots.follow
-        : true,
-  description: description || METADATA?.description,
-  openGraph: buildOpenGraph(adaptedOg),
-  twitter: mergedTwitter,
-  surpressWarnings: true,
-};
+const site = SITE.site || 'https://example.invalid';
+const pageTitle = ignoreTitleTemplate ? title : (METADATA.title?.template || '%s').replace('%s', title || SITE.name);
+const canonical = new URL(Astro.url.pathname, site).href;
+const index =
+  !import.meta.env.DEV &&
+  !new URL(site).hostname.endsWith('.invalid') &&
+  METADATA.robots?.index &&
+  robots.index !== false;
+const follow = robots.follow ?? METADATA.robots?.follow ?? true;
+const image = new URL(logo.src, site).href;
 ---
 
-<SEO {...seoProps} />
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={`${index ? 'index' : 'noindex'},${follow ? 'follow' : 'nofollow'}`} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={openGraph.locale || 'fr_FR'} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content={String(logo.width)} />
+<meta property="og:image:height" content={String(logo.height)} />
+<meta property="og:image:alt" content="Out of Bounds" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />

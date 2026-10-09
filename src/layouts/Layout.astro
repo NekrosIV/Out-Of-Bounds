@@ -1,5 +1,6 @@
 ---
 import '~/assets/styles/tailwind.css';
+import '~/assets/styles/out-of-bounds.css';
 
 import { Font } from 'astro:assets';
 
@@ -8,41 +9,28 @@ import { I18N } from 'astrowind:config';
 import CommonMeta from '~/components/common/CommonMeta.astro';
 import Favicons from '~/components/Favicons.astro';
 import CustomStyles from '~/components/CustomStyles.astro';
-import ApplyColorMode from '~/components/common/ApplyColorMode.astro';
 import Metadata from '~/components/common/Metadata.astro';
-import SiteVerification from '~/components/common/SiteVerification.astro';
-import Analytics from '~/components/common/Analytics.astro';
-import Intersect from '~/components/common/Intersect.astro';
-
-// Comment the line below to disable View Transitions
-import { ClientRouter } from 'astro:transitions';
+import type { Locale } from '~/data/site';
 
 import type { MetaData as MetaDataType } from '~/types';
 
 export interface Props {
   metadata?: MetaDataType;
+  lang?: Locale;
 }
 
-const { metadata = {} } = Astro.props;
-const { language, textDirection } = I18N;
+const { metadata = {}, lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'fr' } = Astro.props;
+const { textDirection } = I18N;
 ---
 
 <!doctype html>
-<html lang={language} dir={textDirection} class="2xl:text-[20px]">
+<html lang={lang} dir={textDirection}>
   <head>
     <CommonMeta />
     <Favicons />
     <Font cssVariable="--font-inter" preload />
     <CustomStyles />
-    <ApplyColorMode />
-    <Metadata {...metadata} />
-    <SiteVerification />
-    <Analytics />
-
-    <link rel="preconnect" href="https://images.unsplash.com" />
-
-    <!-- Comment the line below to disable View Transitions -->
-    <ClientRouter fallback="swap" />
+    <Metadata {...metadata} openGraph={{ ...metadata.openGraph, locale: lang === 'fr' ? 'fr_FR' : 'en_GB' }} />
 
     <!-- Extra head content from pages: structured data, rel=prev/next, … -->
     <slot name="head" />
@@ -50,7 +38,5 @@ const { language, textDirection } = I18N;
 
   <body class="antialiased text-default bg-page tracking-tight min-h-screen flex flex-col">
     <slot />
-
-    <Intersect />
   </body>
 </html>

@@ -2,34 +2,61 @@
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/widgets/Header.astro';
 import Footer from '~/components/widgets/Footer.astro';
-import Announcement from '~/components/widgets/Announcement.astro';
-
-import { headerData, footerData } from '~/navigation';
-
+import { SITE } from 'astrowind:config';
+import { getNavigation } from '~/navigation';
+import { getEditorial, otherLocale, type Locale } from '~/data/site';
 import type { MetaData } from '~/types';
 
 export interface Props {
+  lang?: Locale;
   metadata?: MetaData;
+  alternatePath?: string;
+  alternates?: { lang: Locale; path: string }[];
+  draft?: boolean;
 }
-
-const { metadata } = Astro.props;
+const {
+  lang = 'fr',
+  metadata = {},
+  alternatePath = `/${otherLocale(lang)}/`,
+  alternates = [],
+  draft = false,
+} = Astro.props;
+const t = getEditorial(lang);
+const navigation = getNavigation(lang);
+const links = [
+  ...navigation.links,
+  { text: otherLocale(lang).toUpperCase(), href: alternatePath, ariaLabel: t.labels.language },
+];
 ---
 
-<Layout metadata={metadata}>
-  <slot name="head" slot="head" />
-  {
-    /*
-    Slot fallbacks are rendered explicitly. With `<slot name="x">fallback</slot>`
-    Astro still evaluates the fallback when the page overrides the slot, and
-    astro-icon then believes the icons inside it (the RSS icon of the default
-    header, for instance) were already emitted, so their SVG sprite symbol
-    goes missing on that page.
-  */
-  }
-  {Astro.slots.has('announcement') ? <slot name="announcement" /> : <Announcement />}
-  {Astro.slots.has('header') ? <slot name="header" /> : <Header {...headerData} isSticky showRssFeed showToggleTheme />}
-  <main class="flex-1">
-    <slot />
-  </main>
-  {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer {...footerData} />}
+<Layout lang={lang} metadata={{ ...metadata, ...(draft ? { robots: { index: false, follow: false } } : {}) }}>
+  <Fragment slot="head">
+    {
+      !draft &&
+        alternates.map((alternate) => (
+          <link rel="alternate" hreflang={alternate.lang} href={new URL(alternate.path, SITE.site)} />
+        ))
+    }
+    <slot name="head" />
+  </Fragment>
+  <a class="skip-link" href="#main">{t.labels.skip}</a>
+  <Header lang={lang} homeHref={navigation.home} links={links} position="right" />
+  {import.meta.env.DEV && <div class="preview-banner">{draft ? t.labels.draft : t.labels.preview}</div>}
+  <main id="main" tabindex="-1" class="flex-1"><slot /></main>
+  <Footer
+    homeHref={navigation.home}
+    links={[
+      { title: t.footer.tagline, links: navigation.links },
+      {
+        title: 'FR / EN',
+        links: [
+          { text: 'Français', href: '/fr/' },
+          { text: 'English', href: '/en/' },
+        ],
+      },
+    ]}
+    secondaryLinks={navigation.secondaryLinks}
+    socialLinks={navigation.socialLinks}
+    footNote={`© ${new Date().getFullYear()} Out of Bounds`}
+  />
 </Layout>
