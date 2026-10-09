@@ -1,0 +1,215 @@
+# Docs: https://pagescms.org/docs/configuration/
+media:
+  input: src/data/project-media
+  output: /media
+  extensions: [png, jpg, jpeg, webp]
+  rename: safe
+
+components:
+  section:
+    type: object
+    fields:
+      - { name: title, label: Titre, type: string, required: true }
+      - { name: description, label: Description, type: text, required: true }
+  legal:
+    type: object
+    fields:
+      - { name: title, label: Titre, type: string, required: true }
+      - { name: description, label: Description SEO, type: text, required: true }
+      - { name: notice, label: Avertissement de validation, type: text, required: true }
+      - name: sections
+        label: Sections du document
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: text, label: Texte, type: text, required: true }
+  image:
+    type: object
+    description: Image autorisée et anonymisée uniquement. Aucun média confidentiel. Les brouillons sont visibles en développement local.
+    fields:
+      - { name: src, label: Image, type: image, required: true }
+      - { name: alt, label: Description alternative accessible, type: string, required: true }
+      - { name: caption, label: Légende facultative, type: text }
+
+content:
+  - name: editorial-fr
+    label: Accueil et textes — Français
+    type: file
+    path: src/data/editorial/fr.json
+    format: json
+    fields: &editorial
+      - name: hero
+        label: Introduction
+        type: object
+        fields:
+          - { name: eyebrow, label: Surtitre, type: string, required: true }
+          - { name: title, label: Titre principal, type: string, required: true }
+          - { name: description, label: Présentation, type: text, required: true }
+          - { name: cta, label: Texte du lien projets, type: string, required: true }
+      - name: about
+        label: Association
+        type: object
+        fields:
+          - { name: eyebrow, label: Surtitre, type: string, required: true }
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: description, label: Présentation, type: text, required: true }
+      - name: approach
+        label: Notre démarche
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string, required: true }
+          - name: items
+            label: Les trois axes — apprendre, construire, partager
+            component: section
+            list: true
+      - name: projects
+        label: Présentation des réalisations
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: description, label: Description, type: text, required: true }
+          - { name: empty, label: Message sans projet publié, type: text, required: true }
+          - { name: viewAll, label: Lien vers tous les projets, type: string, required: true }
+          - { name: readMore, label: Lien vers une fiche, type: string, required: true }
+      - name: contact
+        label: Section contact
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: description, label: Texte, type: text, required: true }
+          - { name: empty, label: Message sans coordonnées confirmées, type: text, required: true }
+      - name: nav
+        label: Navigation
+        type: object
+        fields:
+          - { name: home, label: Accueil, type: string, required: true }
+          - { name: about, label: Association, type: string, required: true }
+          - { name: approach, label: Démarche, type: string, required: true }
+          - { name: projects, label: Projets, type: string, required: true }
+          - { name: contact, label: Contact, type: string, required: true }
+      - name: footer
+        label: Pied de page
+        type: object
+        fields:
+          - { name: tagline, label: Signature, type: string, required: true }
+          - { name: legal, label: Mentions légales, type: string, required: true }
+          - { name: privacy, label: Confidentialité, type: string, required: true }
+      - name: labels
+        label: Libellés des fiches et accessibilité
+        type: object
+        fields:
+          - { name: draft, label: Avertissement brouillon, type: string, required: true }
+          - { name: context, label: Contexte, type: string, required: true }
+          - { name: need, label: Besoin initial, type: string, required: true }
+          - { name: features, label: Fonctionnalités, type: string, required: true }
+          - { name: gallery, label: Galerie, type: string, required: true }
+          - { name: technology, label: Technologies, type: string, required: true }
+          - { name: challenges, label: Apprentissages, type: string, required: true }
+          - { name: back, label: Retour aux projets, type: string, required: true }
+          - { name: otherProjects, label: Autres projets, type: string, required: true }
+          - { name: noImages, label: Absence de captures, type: text, required: true }
+          - { name: skip, label: Évitement clavier, type: string, required: true }
+          - { name: menu, label: Bouton menu, type: string, required: true }
+          - { name: navigation, label: Navigation principale, type: string, required: true }
+          - { name: language, label: Changement de langue, type: string, required: true }
+          - { name: preview, label: Aperçu local, type: string, required: true }
+      - { name: seo, label: Référencement de l’accueil, component: section }
+      - { name: legal, label: Mentions légales à compléter, component: legal }
+      - { name: privacy, label: Confidentialité à compléter, component: legal }
+
+  - name: editorial-en
+    label: Accueil et textes — English
+    type: file
+    path: src/data/editorial/en.json
+    format: json
+    fields: *editorial
+
+  - name: contact
+    label: Coordonnées officielles
+    type: file
+    path: src/data/contact.json
+    format: json
+    fields:
+      - { name: email, label: E-mail officiel confirmé, type: string, description: Laisser vide tant que non confirmé. }
+      - name: socials
+        label: Réseaux autorisés uniquement
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Nom du réseau, type: string, required: true }
+          - { name: url, label: URL officielle HTTPS, type: string, required: true, pattern: '^https://' }
+
+  - name: projects-fr
+    label: Projets — Français
+    type: collection
+    path: src/data/projects/fr
+    format: yaml-frontmatter
+    filename: '{fields.projectId}.md'
+    subfolders: false
+    view: { primary: title, fields: [title, published, order], sort: order, order: asc }
+    fields:
+      - &projectId {
+          name: projectId,
+          label: Identifiant commun aux traductions,
+          type: string,
+          required: true,
+          pattern: '^[a-z0-9]+(-[a-z0-9]+)*$',
+          description: Identique en français et anglais. Ne pas changer après création.,
+        }
+      - { name: lang, label: Langue, type: string, default: fr, readonly: true, required: true }
+      - &slug { name: slug, label: Slug URL, type: string, required: true, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' }
+      - &published {
+          name: published,
+          label: Publier cette langue,
+          type: boolean,
+          default: false,
+          description: Activer uniquement après validation humaine du texte et des médias.,
+        }
+      - &featured { name: featured, label: Mettre en avant sur l’accueil, type: boolean, default: false }
+      - &order { name: order, label: Ordre d’affichage, type: number, default: 100 }
+      - &title { name: title, label: Titre du projet, type: string, required: true }
+      - &description { name: description, label: Description courte, type: text, required: true }
+      - &context { name: context, label: Contexte, type: text, required: true }
+      - &need { name: need, label: Besoin initial, type: text, required: true }
+      - &features { name: features, label: Domaines fonctionnels, type: string, list: true, required: true }
+      - &technologies { name: technologies, label: Technologies vérifiées, type: string, list: true, required: true }
+      - &challenges { name: challenges, label: Défis et apprentissages, type: text, list: true, required: true }
+      - &cover { name: cover, label: Couverture facultative, component: image }
+      - &gallery { name: gallery, label: Galerie facultative, component: image, list: true }
+      - &seoTitle { name: seoTitle, label: Titre SEO facultatif, type: string }
+      - &seoDescription { name: seoDescription, label: Description SEO facultative, type: text }
+      - &body {
+          name: body,
+          label: Présentation détaillée,
+          type: rich-text,
+          description: Ne pas insérer de média dans le texte. Utiliser couverture ou galerie pour respecter les règles de publication.,
+        }
+
+  - name: projects-en
+    label: Projets — English
+    type: collection
+    path: src/data/projects/en
+    format: yaml-frontmatter
+    filename: '{fields.projectId}.md'
+    subfolders: false
+    view: { primary: title, fields: [title, published, order], sort: order, order: asc }
+    fields:
+      - *projectId
+      - { name: lang, label: Langue, type: string, default: en, readonly: true, required: true }
+      - *slug
+      - *published
+      - *featured
+      - *order
+      - *title
+      - *description
+      - *context
+      - *need
+      - *features
+      - *technologies
+      - *challenges
+      - *cover
+      - *gallery
+      - *seoTitle
+      - *seoDescription
+      - *body
