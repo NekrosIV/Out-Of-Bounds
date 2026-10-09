@@ -48,7 +48,8 @@ const metadataDefinition = () =>
     .optional();
 
 const postCollection = defineCollection({
-  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/data/post' }),
+  // Keep the collection type for optional AstroWind widgets, but load no demo content.
+  loader: async () => [],
   schema: z.object({
     publishDate: z.date().optional(),
     updateDate: z.date().optional(),
