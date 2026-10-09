@@ -1,0 +1,91 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import ProjectCards from '~/components/ProjectCards.astro';
+import { contact, getEditorial, listPath, type Locale } from '~/data/site';
+import { getProjects } from '~/data/projects';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = getEditorial(lang);
+const projects = (await getProjects(lang)).filter(({ data }) => data.featured);
+const icons = ['tabler:book-2', 'tabler:stack-2', 'tabler:users'];
+---
+
+<PageLayout
+  lang={lang}
+  metadata={t.seo}
+  alternates={[
+    { lang: 'fr', path: '/fr/' },
+    { lang: 'en', path: '/en/' },
+  ]}
+>
+  <Hero
+    id="intro"
+    tagline={t.hero.eyebrow}
+    title={t.hero.title}
+    subtitle={t.hero.description}
+    actions={[{ text: t.hero.cta, href: listPath(lang), variant: 'primary', icon: 'tabler:arrow-up-right' }]}
+  >
+    <div slot="bg" class="hero-geometry" aria-hidden="true"></div>
+  </Hero>
+  <div class="dark-section">
+    <div class="oob-container hero-caption"><span>{t.footer.tagline}</span><span>OUT OF BOUNDS / FR — EN</span></div>
+  </div>
+  <section id="association" class="oob-section oob-container about-grid">
+    <div><p class="eyebrow">{t.about.eyebrow}</p><h2 class="section-heading">{t.about.title}</h2></div>
+    <p class="section-description">{t.about.description}</p>
+  </section>
+  <Features
+    id="approach"
+    title={t.approach.title}
+    columns={3}
+    items={t.approach.items.map((item, i) => ({ ...item, icon: icons[i] }))}
+  />
+  <section class="oob-section oob-container" id="projects">
+    <div class="section-topline">
+      <div>
+        <p class="eyebrow">02 / {t.nav.projects}</p><h2 class="section-heading">{t.projects.title}</h2><p
+          class="section-description"
+        >
+          {t.projects.description}
+        </p>
+      </div><a class="text-link" href={listPath(lang)}>{t.projects.viewAll}<span aria-hidden="true">↗︎</span></a>
+    </div>
+    <ProjectCards projects={projects} lang={lang} />
+  </section>
+  <section id="contact" class="oob-section dark-section">
+    <div class="oob-container contact-grid">
+      <div>
+        <p class="eyebrow">03 / {t.nav.contact}</p><h2 class="section-heading">{t.contact.title}</h2><p
+          class="section-description"
+        >
+          {t.contact.description}
+        </p>
+      </div>
+      <div>
+        {
+          contact.email && (
+            <a class="text-link" href={`mailto:${contact.email}`}>
+              {contact.email}
+            </a>
+          )
+        }{
+          contact.socials.length > 0 && (
+            <ul>
+              {contact.socials.map((social) => (
+                <li>
+                  <a class="text-link" href={social.url}>
+                    {social.label} ↗︎
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }{!contact.email && !contact.socials.length && <p class="empty-state">{t.contact.empty}</p>}
+      </div>
+    </div>
+  </section>
+</PageLayout>

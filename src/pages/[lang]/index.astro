@@ -1,0 +1,10 @@
+---
+import HomePage from '~/components/HomePage.astro';
+import { locales } from '~/data/site';
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props;
+---
+
+<HomePage lang={lang} />
