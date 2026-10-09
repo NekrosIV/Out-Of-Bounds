@@ -1,8 +1,9 @@
 site:
   name: Out of Bounds
-  site: 'http://localhost:4321'
+  # Reserved, deliberately non-routable placeholder. Replace before deployment.
+  site: 'https://example.invalid'
   base: '/'
-  trailingSlash: false
+  trailingSlash: true
 
   googleSiteVerificationId: ''
 
@@ -13,25 +14,25 @@ metadata:
     template: '%s — Out of Bounds'
   description: Out of Bounds is a computing association where people learn by building practical projects, share knowledge, and create useful applications.
   robots:
-    index: true
+    index: false
     follow: true
   openGraph:
     site_name: Out of Bounds
     images:
-      - url: '~/assets/images/default.png'
-        width: 1200
-        height: 628
+      - url: '~/assets/images/logo.png'
+        width: 1884
+        height: 835
     type: website
   twitter:
     cardType: summary_large_image
 
 i18n:
-  language: en
+  language: fr
   textDirection: ltr
 
 apps:
   blog:
-    isEnabled: true
+    isEnabled: false
     postsPerPage: 8
 
     post:
@@ -67,4 +68,4 @@ analytics:
       id: null # or "G-XXXXXXXXXX"
 
 ui:
-  theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
+  theme: 'light:only' # Curated light and graphite sections, no visitor theme storage.
