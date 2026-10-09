@@ -1,0 +1,33 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import ProjectCards from '~/components/ProjectCards.astro';
+import { getProjects } from '~/data/projects';
+import { getEditorial, listPath, otherLocale, type Locale } from '~/data/site';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = getEditorial(lang);
+const projects = await getProjects(lang);
+---
+
+<PageLayout
+  lang={lang}
+  metadata={{ title: t.projects.title, description: t.projects.description }}
+  alternatePath={listPath(otherLocale(lang))}
+  alternates={[
+    { lang: 'fr', path: listPath('fr') },
+    { lang: 'en', path: listPath('en') },
+  ]}
+>
+  <div class="page-intro">
+    <div class="oob-container">
+      <p class="eyebrow">OUT OF BOUNDS / {t.nav.projects}</p><h1>{t.projects.title}</h1><p class="section-description">
+        {t.projects.description}
+      </p>
+    </div>
+  </div>
+  <section class="oob-section oob-container" aria-label={t.nav.projects}>
+    <h2 class="sr-only">{t.projects.viewAll}</h2><ProjectCards projects={projects} lang={lang} />
+  </section>
+</PageLayout>

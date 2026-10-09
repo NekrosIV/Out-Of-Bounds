@@ -1,0 +1,78 @@
+---
+import { render } from 'astro:content';
+import PageLayout from '~/layouts/PageLayout.astro';
+import ProjectCards from '~/components/ProjectCards.astro';
+import { getProjects, getTranslation, projectPath, type Project } from '~/data/projects';
+import { getEditorial, listPath, otherLocale, type Locale } from '~/data/site';
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const p = project.data;
+const t = getEditorial(p.lang);
+const { Content } = await render(project);
+const translation = await getTranslation(project);
+const others = (await getProjects(p.lang)).filter((entry) => entry.data.projectId !== p.projectId);
+const alternates: { lang: Locale; path: string }[] = p.published ? [{ lang: p.lang, path: projectPath(project) }] : [];
+if (p.published && translation) alternates.push({ lang: translation.data.lang, path: projectPath(translation) });
+---
+
+<PageLayout
+  lang={p.lang}
+  draft={!p.published}
+  metadata={{ title: p.seoTitle || p.title, description: p.seoDescription || p.description }}
+  alternatePath={translation ? projectPath(translation) : listPath(otherLocale(p.lang))}
+  alternates={alternates}
+>
+  <div class="page-intro">
+    <div class="oob-container">
+      <a class="text-link" href={listPath(p.lang)}>← {t.labels.back}</a>
+      <h1>{p.title}</h1><p class="section-description">{p.description}</p>
+      <ul class="badges" aria-label={t.labels.technology}>{p.technologies.map((tech) => <li>{tech}</li>)}</ul>
+      {!p.published && <p class="draft-label">{t.labels.draft}</p>}
+      {p.cover && <img src={p.cover.src} alt={p.cover.alt} width="1200" height="675" class="mt-8 w-full h-auto" />}
+    </div>
+  </div>
+  <div class="oob-section oob-container project-detail">
+    <div>
+      <h2>{t.labels.context}</h2><p>{p.context}</p><h2>{t.labels.need}</h2><p>{p.need}</p><div
+        class="project-prose mt-8"
+      >
+        <Content />
+      </div>
+    </div>
+    <aside class="project-sidebar">
+      <h2>{t.labels.features}</h2><ul>{p.features.map((feature) => <li>{feature}</li>)}</ul><h2>
+        {t.labels.technology}
+      </h2><ul class="badges">{p.technologies.map((tech) => <li>{tech}</li>)}</ul><h2>{t.labels.challenges}</h2><ul>
+        {p.challenges.map((challenge) => <li>{challenge}</li>)}
+      </ul>
+    </aside>
+  </div>
+  <section class="oob-section oob-container">
+    <h2 class="section-heading">{t.labels.gallery}</h2>{
+      p.gallery.length ? (
+        <div class="gallery">
+          {p.gallery.map((image) => (
+            <figure>
+              <img src={image.src} alt={image.alt} loading="lazy" width="1200" height="675" />
+              {image.caption && <figcaption>{image.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-state mt-8">{t.labels.noImages}</p>
+      )
+    }
+  </section>
+  {
+    others.length > 0 && (
+      <section class="oob-section oob-container">
+        <>
+          <h2 class="section-heading mb-8">{t.labels.otherProjects}</h2>
+          <ProjectCards projects={others} lang={p.lang} />
+        </>
+      </section>
+    )
+  }
+</PageLayout>
