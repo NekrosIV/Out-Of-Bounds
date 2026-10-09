@@ -18,68 +18,39 @@ const {
 } = Astro.props;
 ---
 
-<section class="relative md:-mt-[76px] not-prose" {...id ? { id } : {}}>
-  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-    <slot name="bg">
-      {bg ? <Fragment set:html={bg} /> : null}
-    </slot>
+<section class="manifesto-hero not-prose" {...id ? { id } : {}}>
+  <div class="manifesto-hero__backdrop" aria-hidden="true">
+    <slot name="bg">{bg ? <Fragment set:html={bg} /> : null}</slot>
   </div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
-    <div class="py-12 md:py-20">
-      <div class="text-center pb-10 md:pb-16 max-w-5xl mx-auto">
+  <div class="manifesto-hero__inner">
+    <div class="manifesto-hero__rail" aria-hidden="true">
+      <span>OOB / 01</span><span class="manifesto-hero__rail-line"></span><span
+        >{Astro.url.pathname.startsWith('/fr/') ? 'APPRENDRE · CONSTRUIRE · PARTAGER' : 'LEARN · BUILD · SHARE'}</span
+      >
+    </div>
+    <div class="manifesto-hero__copy">
+      {badge && <span class="manifesto-hero__badge">{badge}</span>}
+      {tagline && <p class="manifesto-hero__eyebrow" set:html={tagline} />}
+      {title && <h1 class="manifesto-hero__title" set:html={title} />}
+      <div class="manifesto-hero__lower">
+        {subtitle && <p class="manifesto-hero__subtitle" set:html={subtitle} />}
         {
-          badge && (
-            <span class="inline-block mb-4 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary dark:bg-primary/25 dark:text-blue-200 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-              {badge}
-            </span>
+          actions && (
+            <div class="manifesto-hero__actions">
+              {Array.isArray(actions) ? (
+                actions.map((action) => <Button {...(action || {})} class="w-full sm:w-auto" />)
+              ) : (
+                <Fragment set:html={actions} />
+              )}
+            </div>
           )
         }
-        {
-          tagline && (
-            <p
-              class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-              set:html={tagline}
-            />
-          )
-        }
-        {
-          title && (
-            <h1
-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-heading intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-              set:html={title}
-            />
-          )
-        }
-        <div class="max-w-3xl mx-auto">
-          {
-            subtitle && (
-              <p
-                class="text-xl text-muted mb-6 dark:text-slate-300 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-                set:html={subtitle}
-              />
-            )
-          }
-          {
-            actions && (
-              <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-                {Array.isArray(actions) ? (
-                  actions.map((action) => (
-                    <div class="flex w-full sm:w-auto">
-                      <Button {...(action || {})} class="w-full sm:mb-0" />
-                    </div>
-                  ))
-                ) : (
-                  <Fragment set:html={actions} />
-                )}
-              </div>
-            )
-          }
-        </div>
-        {content && <Fragment set:html={content} />}
       </div>
-      <!-- Explicit media slot avoids importing every image in the legacy asset glob. -->
+      {content && <Fragment set:html={content} />}
+    </div>
+    <div class="manifesto-hero__art" aria-hidden="true">
       <slot name="image" />
     </div>
+    <div class="manifesto-hero__index" aria-hidden="true">01<span>/</span>∞</div>
   </div>
 </section>

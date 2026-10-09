@@ -29,18 +29,34 @@ const icons = ['tabler:book-2', 'tabler:stack-2', 'tabler:users'];
     subtitle={t.hero.description}
     actions={[{ text: t.hero.cta, href: listPath(lang), variant: 'primary', icon: 'tabler:arrow-up-right' }]}
   >
-    <div slot="bg" class="hero-geometry" aria-hidden="true"></div>
+    <div slot="bg" class="hero-geometry">
+      <span class="hero-geometry__coordinate">48°51′24″N<br />2°21′08″E</span>
+      <span class="hero-geometry__orbit"></span>
+      <span class="hero-geometry__cross"></span>
+    </div>
+    <div slot="image" class="hero-artwork">
+      <span class="hero-artwork__word" aria-hidden="true">OUT<br />OF<br />BOUNDS</span>
+      <span class="hero-artwork__stamp">EST. / CURIOSITÉ</span>
+    </div>
   </Hero>
-  <div class="dark-section">
-    <div class="oob-container hero-caption"><span>{t.footer.tagline}</span><span>OUT OF BOUNDS / FR — EN</span></div>
+  <div class="manifesto-caption" aria-hidden="true">
+    <div class="oob-container hero-caption">
+      <span>{t.footer.tagline}</span><span>OUT OF BOUNDS / FR — EN</span><span>FIG. 01 — LE COLLECTIF</span>
+    </div>
   </div>
   <section id="association" class="oob-section oob-container about-grid">
-    <div><p class="eyebrow">{t.about.eyebrow}</p><h2 class="section-heading">{t.about.title}</h2></div>
+    <div class="about-grid__heading">
+      <p class="eyebrow">{t.about.eyebrow}</p><h2 class="section-heading">{t.about.title}</h2><span
+        class="about-grid__marker"
+        aria-hidden="true">01</span
+      >
+    </div>
     <p class="section-description">{t.about.description}</p>
   </section>
   <Features
     id="approach"
     title={t.approach.title}
+    tagline={lang === 'fr' ? 'MÉTHODE / 03' : 'METHOD / 03'}
     columns={3}
     items={t.approach.items.map((item, i) => ({ ...item, icon: icons[i] }))}
   />
