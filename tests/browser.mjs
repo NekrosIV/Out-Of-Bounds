@@ -103,7 +103,7 @@ try {
         };
         const rgb = color => color.match(/[\\d.]+/g).map(Number);
         return [...document.querySelectorAll('#intro h1, #intro p, .section-description, .project-card p, .project-detail p, footer a, nav a')]
-          .filter(el => el.getClientRects().length > 0)
+          .filter(el => el.getClientRects().length > 0 && el.textContent.trim().length > 0)
           .map(el => {
             let parent = el, bg = [245, 245, 243];
             while (parent) {

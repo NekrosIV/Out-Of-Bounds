@@ -38,12 +38,20 @@ const {
 <footer class:list={[{ dark: theme === 'dark' }, 'relative border-t border-gray-200 dark:border-slate-800 not-prose']}>
   <div class="dark:bg-dark absolute inset-0 pointer-events-none" aria-hidden="true"></div>
   <div
-    class="relative max-w-7xl mx-auto px-4 sm:px-6 dark:text-slate-300 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+    class="footer-inner relative max-w-7xl mx-auto px-4 sm:px-6 dark:text-slate-300 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
   >
+    <div class="footer-colophon">
+      <p class="footer-colophon__eyebrow">OUT OF BOUNDS / ASSOCIATION INFORMATIQUE</p><p
+        class="footer-colophon__statement"
+      >
+        {footNote}
+      </p>
+    </div>
     <div class="grid grid-cols-12 gap-4 gap-y-8 sm:gap-8 py-8 md:py-12">
       <div class="col-span-12 lg:col-span-4">
-        <div class="mb-2">
+        <div class="footer-brand mb-2">
           <a class="inline-block font-bold text-xl" href={homeHref} aria-label={SITE?.name}><Logo /></a>
+          <span aria-hidden="true">↗︎</span>
         </div>
         <div class="text-sm text-muted flex gap-1">
           {
@@ -83,7 +91,7 @@ const {
         ))
       }
     </div>
-    <div class="md:flex md:items-center md:justify-between py-6 md:py-8">
+    <div class="footer-bottom md:flex md:items-center md:justify-between py-6 md:py-8">
       {
         socialLinks?.length ? (
           <ul class="flex mb-4 md:order-1 -ml-2 md:ml-4 md:mb-0 rtl:ml-0 rtl:-mr-2 rtl:md:ml-0 rtl:md:mr-4">
@@ -105,9 +113,7 @@ const {
         )
       }
 
-      <div class="text-sm mr-4 dark:text-muted">
-        <Fragment set:html={footNote} />
-      </div>
+      <div class="text-sm mr-4 dark:text-muted"><span>© {new Date().getFullYear()} OUT OF BOUNDS</span></div>
     </div>
   </div>
 </footer>
