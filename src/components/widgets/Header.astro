@@ -8,6 +8,7 @@ import Button from '~/components/ui/Button.astro';
 import { getHomePermalink } from '~/utils/permalinks';
 import { trimSlash, getAsset } from '~/utils/permalinks';
 import type { CallToAction } from '~/types';
+import { getEditorial, type Locale } from '~/data/site';
 
 interface Link {
   text?: string;
@@ -30,6 +31,8 @@ export interface Props {
   showToggleTheme?: boolean;
   showRssFeed?: boolean;
   position?: string;
+  lang?: Locale;
+  homeHref?: string;
 }
 
 const {
@@ -42,7 +45,10 @@ const {
   showToggleTheme = false,
   showRssFeed = false,
   position = 'center',
+  lang = 'fr',
+  homeHref = getHomePermalink(),
 } = Astro.props;
+const t = getEditorial(lang);
 
 const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
 
@@ -88,22 +94,23 @@ const persistKey = `header-${Array.from(
       ]}
     >
       <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between']}>
-        <a class="flex items-center" href={getHomePermalink()}>
+        <a class="flex items-center" href={homeHref} aria-label={`Out of Bounds — ${t.nav.home}`}>
           <Logo />
         </a>
         <div class="flex items-center lg:hidden">
-          <ToggleMenu />
+          <ToggleMenu label={t.labels.menu} />
         </div>
       </div>
       <nav
         class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-center"
-        aria-label="Main navigation"
+        id="main-navigation"
+        aria-label={t.labels.navigation}
       >
         <ul
           class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-xl lg:text-[0.9375rem] tracking-[0.01rem] font-medium lg:justify-center"
         >
           {
-            links.map(({ text, href, links }) => (
+            links.map(({ text, href, links, ariaLabel }) => (
               <li class={links?.length ? 'dropdown' : ''}>
                 {links?.length ? (
                   <>
@@ -140,6 +147,8 @@ const persistKey = `header-${Array.from(
                       { 'aw-link-active': isActive(href) },
                     ]}
                     href={href}
+                    aria-label={ariaLabel}
+                    aria-current={isActive(href) ? 'page' : undefined}
                   >
                     {text}
                   </a>
@@ -187,6 +196,17 @@ const persistKey = `header-${Array.from(
   </header>
 </aw-header>
 
+<noscript>
+  <style>
+    #header nav {
+      display: block !important;
+    }
+    #header [data-aw-toggle-menu] {
+      display: none;
+    }
+  </style>
+</noscript>
+
 <style>
   aw-header {
     display: contents;
@@ -208,6 +228,11 @@ const persistKey = `header-${Array.from(
       const toggle = this.querySelector<HTMLElement>('[data-aw-toggle-menu]');
       const nav = this.querySelector<HTMLElement>('#header nav');
       const lastChild = this.querySelector<HTMLElement>('#header > div > div:last-child');
+      const setBackgroundInert = (inert: boolean) => {
+        document.querySelectorAll<HTMLElement>('main, footer').forEach((element) => {
+          element.inert = inert;
+        });
+      };
 
       // The header persists across view transitions (transition:persist), so
       // the server-rendered `aw-link-active` class would go stale. Re-compute it
@@ -216,6 +241,7 @@ const persistKey = `header-${Array.from(
       document.addEventListener('astro:page-load', this.onPageLoad);
 
       const closeMenu = () => {
+        setBackgroundInert(false);
         toggle?.classList.remove('expanded');
         toggle?.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('overflow-hidden');
@@ -228,6 +254,7 @@ const persistKey = `header-${Array.from(
       toggle?.addEventListener('click', () => {
         const expanded = toggle.classList.toggle('expanded');
         toggle.setAttribute('aria-expanded', String(expanded));
+        setBackgroundInert(expanded);
         document.body.classList.toggle('overflow-hidden');
         header?.classList.toggle('h-screen');
         header?.classList.toggle('expanded');
@@ -238,6 +265,27 @@ const persistKey = `header-${Array.from(
 
       // Close the mobile menu when a nav link is clicked.
       nav?.addEventListener('click', closeMenu);
+      this.addEventListener('keydown', (event) => {
+        if (toggle?.getAttribute('aria-expanded') !== 'true') return;
+        if (event.key === 'Escape') {
+          closeMenu();
+          toggle.focus();
+        }
+        if (event.key === 'Tab') {
+          const focusable = [...this.querySelectorAll<HTMLElement>('a[href], button')].filter(
+            (element) => element.getClientRects().length > 0
+          );
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+          }
+        }
+      });
 
       // Desktop dropdowns open on hover/`:focus-within`. When a dropdown link is
       // clicked it keeps focus, and because the header uses `transition:persist`
@@ -271,8 +319,6 @@ const persistKey = `header-${Array.from(
         applyStyles();
         document.addEventListener('scroll', this.onScroll, { passive: true });
       }
-
-      document.documentElement.classList.add('motion-safe:scroll-smooth');
     }
 
     disconnectedCallback() {
