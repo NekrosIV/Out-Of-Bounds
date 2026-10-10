@@ -81,6 +81,10 @@ try {
       '/en/privacy/',
     ]) {
       await command('/url', { url: base + route });
+      await js('for (const img of document.images) img.loading = "eager";');
+      await js('window.scrollTo(0, document.body.scrollHeight);');
+      await new Promise((r) => setTimeout(r, 500));
+      await js('window.scrollTo(0, 0);');
       const report = await js(`return {
         width: innerWidth, height: innerHeight, route: location.pathname, lang: document.documentElement.lang,
         overflow: document.documentElement.scrollWidth > innerWidth,
@@ -88,7 +92,11 @@ try {
         badImages: [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.src),
         reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
         external: performance.getEntriesByType('resource').map(r => r.name).filter(u => !u.startsWith(location.origin)),
-        draft: document.body.innerText.includes('Brouillon') || document.body.innerText.includes('Draft')
+        draft: document.body.innerText.includes('Brouillon') || document.body.innerText.includes('Draft'),
+        slogan: document.querySelector('.manifesto-caption')?.textContent.includes('Apprendre. Construire. Partager.') || document.querySelector('.manifesto-caption')?.textContent.includes('Learn. Build. Share.'),
+        mailto: document.querySelector('a[href^="mailto:"]')?.href,
+        sectionNumbers: [...document.querySelectorAll('.section-number')].map(el => el.getAttribute('aria-hidden') === 'true' && el.textContent.trim()),
+        sectionSequence: [...document.querySelectorAll('.eyebrow, #approach p.text-secondary')].map(el => el.textContent.trim())
       };`);
       assert.equal(report.overflow, false, JSON.stringify(report));
       assert.equal(report.h1, 1, JSON.stringify(report));
@@ -96,6 +104,20 @@ try {
       assert.deepEqual(report.external, []);
       assert.equal(report.lang, route.split('/')[1]);
       assert.equal(report.reduced, reduced);
+      if (route === '/fr/' || route === '/en/') {
+        assert.equal(report.slogan, true, 'Slogan must be exact');
+        assert.equal(report.mailto, 'mailto:contact@asso-outofbounds.fr', 'Mailto must be exact');
+        assert.deepEqual(
+          report.sectionNumbers,
+          ['01', '02', '03', '04'],
+          'Section numbers must be present and aria-hidden'
+        );
+        const expectedSequence =
+          route === '/fr/'
+            ? ['01 / LE COLLECTIF', '02 / NOTRE DÉMARCHE', '03 / NOS PROJETS', '04 / CONTACT']
+            : ['01 / THE COLLECTIVE', '02 / OUR APPROACH', '03 / OUR PROJECTS', '04 / CONTACT'];
+        assert.deepEqual(report.sectionSequence, expectedSequence, 'Section sequence must be exact');
+      }
       const contrasts = await js(`
         const luminance = rgb => {
           const v = rgb.slice(0, 3).map(c => c / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
