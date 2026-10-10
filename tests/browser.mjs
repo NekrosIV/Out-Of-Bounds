@@ -59,7 +59,7 @@ try {
   for (const [width, height] of [
     [1440, 1000],
     [768, 1024],
-    [390, 844],
+    [500, 758],
   ]) {
     await command('/window/rect', { width, height });
     for (const route of [
@@ -172,12 +172,21 @@ try {
             thumbs: document.querySelectorAll('.gallery-carousel__thumb').length,
             hasPrev: !!document.querySelector('[data-carousel-prev]'),
             hasNext: !!document.querySelector('[data-carousel-next]'),
-            counter: document.querySelector('.gallery-carousel__counter').textContent.trim()
+            counter: document.querySelector('.gallery-carousel__counter').textContent.trim(),
+            thumbnailRail: (() => {
+              const rail = document.querySelector('.gallery-carousel__thumbnails');
+              return { clientWidth: rail.clientWidth, scrollWidth: rail.scrollWidth };
+            })()
           }`);
           assert.equal(carouselData.thumbs, 4, 'multi-gallery has 4 thumbnails');
           assert.equal(carouselData.hasPrev, true, 'multi-gallery has prev control');
           assert.equal(carouselData.hasNext, true, 'multi-gallery has next control');
           assert.equal(carouselData.counter, 'Image 1 sur 4', 'counter is Image 1 sur 4');
+          assert.equal(
+            carouselData.thumbnailRail.scrollWidth,
+            carouselData.thumbnailRail.clientWidth,
+            'thumbnail rail has no horizontal overflow'
+          );
 
           const thumbSrc = await js('return document.querySelector(".gallery-carousel__thumb img").src');
           assert(

@@ -1488,6 +1488,7 @@ footer .font-medium {
 .project-detail + section {
   background: var(--oob-paper-deep);
   max-width: none;
+  padding-block: clamp(3rem, 6vw, 5rem);
   padding-inline: max(calc((100vw - 1280px) / 2), 2rem);
 }
 .project-detail + section .section-heading {
