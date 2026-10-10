@@ -21,7 +21,16 @@ challenges:
 published: false
 featured: true
 order: 2
-gallery: []
+cover:
+  src: /media/parisian-elite-01.png
+  alt: Page d'accueil publique pour la réservation de chauffeur privé
+gallery:
+  - src: /media/parisian-elite-02.png
+    alt: Formulaire public de réservation avec aperçu de la carte
+    caption: Formulaire public de réservation avec aperçu de la carte
+  - src: /media/parisian-elite-04.png
+    alt: Présentation des trois catégories de véhicules
+    caption: Présentation des trois catégories de véhicules
 seoTitle: Parisian Elite — réservation et coordination
 seoDescription: Découvrez Parisian Elite, un projet de réservation et de gestion de services de chauffeur privé présenté par Out of Bounds.
 ---

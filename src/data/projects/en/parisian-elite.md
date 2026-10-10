@@ -21,7 +21,16 @@ challenges:
 published: false
 featured: true
 order: 2
-gallery: []
+cover:
+  src: /media/parisian-elite-01.png
+  alt: Public homepage for private chauffeur booking
+gallery:
+  - src: /media/parisian-elite-02.png
+    alt: Public booking form with map preview
+    caption: Public booking form with map preview
+  - src: /media/parisian-elite-04.png
+    alt: Presentation of the three vehicle categories
+    caption: Presentation of the three vehicle categories
 seoTitle: Parisian Elite — bookings and coordination
 seoDescription: Explore Parisian Elite, a private chauffeur booking and management project presented by Out of Bounds.
 ---
