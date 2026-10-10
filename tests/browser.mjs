@@ -57,6 +57,7 @@ try {
   }
   assert.equal(await js('return location.pathname'), '/fr/', 'Static root redirects to French');
   for (const [width, height] of [
+    [2080, 1200],
     [1440, 1000],
     [768, 1024],
     [500, 758],
@@ -100,7 +101,34 @@ try {
         slogan: document.querySelector('.manifesto-caption')?.textContent.includes('Apprendre. Construire. Partager.') || document.querySelector('.manifesto-caption')?.textContent.includes('Learn. Build. Share.'),
         mailto: document.querySelector('a[href^="mailto:"]')?.href,
         sectionNumbers: [...document.querySelectorAll('.section-number')].map(el => el.getAttribute('aria-hidden') === 'true' && el.textContent.trim()),
-        sectionSequence: [...document.querySelectorAll('.eyebrow, #approach p.text-secondary')].map(el => el.textContent.trim())
+        sectionSequence: [...document.querySelectorAll('.eyebrow, #approach p.text-secondary')].map(el => el.textContent.trim()),
+        galleryLayout: (() => {
+          const section = document.querySelector('.gallery-section');
+          const gallery = document.querySelector('oob-gallery');
+          const main = document.querySelector('.gallery-carousel__main');
+          const image = document.querySelector('.gallery-carousel__active-img');
+          const thumbnails = document.querySelector('.gallery-carousel__thumbnails');
+          const thumbnail = document.querySelector('.gallery-carousel__thumb');
+          if (!section || !gallery) return null;
+          const metrics = element => {
+            const rect = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            return {
+              width: rect.width, height: rect.height, maxWidth: style.maxWidth,
+              paddingLeft: style.paddingLeft, paddingRight: style.paddingRight,
+              marginLeft: style.marginLeft, marginRight: style.marginRight,
+              display: style.display, gridTemplateColumns: style.gridTemplateColumns,
+              alignItems: style.alignItems, justifyContent: style.justifyContent,
+              flex: style.flex, boxSizing: style.boxSizing
+            };
+          };
+          return {
+            section: metrics(section), gallery: metrics(gallery), main: main && metrics(main),
+            image: image && metrics(image), thumbnails: thumbnails && metrics(thumbnails),
+            thumbnail: thumbnail && metrics(thumbnail),
+            thumbnailsOverflow: thumbnails ? thumbnails.scrollWidth > thumbnails.clientWidth : false
+          };
+        })()
       };`);
       assert.equal(report.overflow, false, JSON.stringify(report));
       assert.equal(report.h1, 1, JSON.stringify(report));
@@ -148,6 +176,20 @@ try {
         assert.equal(report.hasCover, false, 'Masthead should not have a cover image');
         assert.equal(report.hasCardCover, false, 'Cards should not have cover images');
         assert(report.galleryItems > 0, 'Gallery should have items');
+        if (report.width >= 1440) {
+          assert(report.galleryLayout.gallery.width >= 1000, 'desktop gallery is at least 1000px wide');
+          assert(report.galleryLayout.gallery.width <= 1150, 'desktop gallery remains within the intended maximum');
+          if (!noJs) assert(report.galleryLayout.main.width >= 1000, 'main project capture uses the gallery width');
+          assert(
+            parseFloat(report.galleryLayout.section.paddingLeft) <= 48,
+            'gallery section horizontal padding is bounded'
+          );
+          assert(
+            parseFloat(report.galleryLayout.section.paddingRight) <= 48,
+            'gallery section horizontal padding is bounded'
+          );
+        }
+        assert.equal(report.galleryLayout.thumbnailsOverflow, false, 'thumbnails do not create horizontal overflow');
       }
       if (production) assert.equal(report.draft, false);
       results.push({ requested: [width, height], ...report });
@@ -239,6 +281,29 @@ try {
             'Escape returns focus'
           );
         }
+      }
+
+      if (route === '/fr/projets/parisian-elite/' && !noJs) {
+        assert.equal(
+          await js('return document.querySelectorAll(".gallery-carousel__thumb").length'),
+          4,
+          'Parisian Elite has four thumbnails'
+        );
+        await click('[data-carousel-thumb="2"]');
+        const parisianActiveImage = await js('return document.querySelector(".gallery-carousel__active-img").src');
+        assert(parisianActiveImage.includes('parisian-elite-03'), 'Parisian Elite thumbnail changes the active image');
+        await click('[data-gallery-enlarge]');
+        assert.equal(
+          await js('return document.querySelector(".gallery-lightbox").open'),
+          true,
+          'Parisian Elite opens the lightbox'
+        );
+        await key('\uE00C');
+        assert.equal(
+          await js('return document.activeElement.hasAttribute("data-gallery-enlarge")'),
+          true,
+          'Parisian Elite restores focus after closing the lightbox'
+        );
       }
     }
     await command('/url', { url: base + '/fr/' });

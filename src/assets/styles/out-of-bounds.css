@@ -1485,32 +1485,39 @@ footer .font-medium {
   background: var(--oob-paper-deep);
   border: 0;
 }
-.project-detail + section {
+.project-detail + section.gallery-section {
   background: var(--oob-paper-deep);
+  width: 100%;
   max-width: none;
   padding-block: clamp(3rem, 6vw, 5rem);
-  padding-inline: max(calc((100vw - 1280px) / 2), 2rem);
+  padding-inline: clamp(1rem, 3vw, 3rem);
 }
-.project-detail + section .section-heading {
+.project-detail + section.gallery-section > .section-heading,
+.project-detail + section.gallery-section > oob-gallery {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+}
+.project-detail + section.gallery-section .section-heading {
   max-width: none;
   font-size: clamp(2.5rem, 5vw, 5rem);
 }
-.project-detail + section .empty-state {
+.project-detail + section.gallery-section .empty-state {
   max-width: 70rem;
   border-color: var(--oob-rule);
 }
-.project-detail + section .gallery {
+.project-detail + section.gallery-section .gallery {
   max-width: 80rem;
 }
-.project-detail + section .gallery figure {
+.project-detail + section.gallery-section .gallery figure {
   margin: 0;
   border-top: 1px solid var(--oob-burgundy);
   padding-top: 1rem;
 }
-.project-detail + section .gallery img {
+.project-detail + section.gallery-section .gallery img {
   background: var(--oob-graphite);
 }
-.project-detail + section .gallery figcaption {
+.project-detail + section.gallery-section .gallery figcaption {
   color: var(--oob-graphite);
 }
 
