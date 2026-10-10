@@ -79,47 +79,47 @@
   },
   "legal": {
     "title": "Legal notice",
-    "description": "Information about the publisher of the Out of Bounds website. Working document to complete before launch.",
-    "notice": "This is a working document, not a legally approved notice. The following information must be completed and checked before the website is published.",
+    "description": "Legal information relating to the Out of Bounds website.",
+    "notice": "Before any public launch, the association must complete and verify its identification details and those of its hosting provider.",
     "sections": [
       {
         "title": "Publisher",
-        "text": "Out of Bounds is a computing association. Its full legal name, registered address, applicable registration details and official contact information remain to be provided."
+        "text": "Out of Bounds is a computing association. For questions about this website, contact contact@asso-outofbounds.fr. Its full legal name, registered address and applicable registration details will be added before launch."
       },
       {
         "title": "Publication responsibility",
-        "text": "The association must provide the identity and capacity of the person responsible for publication."
+        "text": "The identity and capacity of the person responsible for publication will be stated once confirmed by the association."
       },
       {
         "title": "Hosting",
-        "text": "Hosting has not yet been confirmed. The selected provider’s legal information will be added before launch."
+        "text": "The website has not yet been deployed. The chosen provider’s contact and legal information will be published before launch."
       },
       {
         "title": "Content and rights",
-        "text": "The association must verify rights to the copy, logos and screenshots. Licence notices for the open-source technical components are retained in the repository."
+        "text": "The copy, visual elements and screenshots displayed on this website may not be reused without permission, except where permitted by law or an applicable licence."
       }
     ]
   },
   "privacy": {
     "title": "Privacy",
-    "description": "How the Out of Bounds website approaches privacy. Working document.",
-    "notice": "This working document must be reviewed before launch, particularly after hosting and contact details are confirmed.",
+    "description": "Information about how the Out of Bounds website handles personal data.",
+    "notice": "This page describes the current version of the website. It will be updated before launch if hosting arrangements or features change.",
     "sections": [
       {
-        "title": "A website for reading",
-        "text": "This version offers neither public accounts nor contact forms. It includes no audience analytics or advertising trackers. Fonts are served with the website."
+        "title": "Data processed by the website",
+        "text": "The website is currently designed for reading: it offers no public accounts or forms. Its configuration loads no analytics, advertising tools or third-party resources."
       },
       {
-        "title": "Technical hosting data",
-        "text": "Any technical logs, their purposes, retention periods and provider safeguards must be specified once the hosting provider has been chosen."
+        "title": "Cookies and local storage",
+        "text": "The current configuration sets no cookies and does not use local storage for visitors. If that changes, this page will state the purpose and, where required, the consent process."
       },
       {
-        "title": "External links and contact",
-        "text": "Any configured external links lead to services with their own policies. How the association handles incoming enquiries remains to be defined."
+        "title": "Hosting and email messages",
+        "text": "When the website is launched, its hosting provider may process technical data needed to operate and secure the service, including in its logs. Messages sent to contact@asso-outofbounds.fr are received by the association so it can respond to enquiries."
       },
       {
         "title": "Exercising your rights",
-        "text": "The association must still provide its official contact point and the process for exercising applicable rights."
+        "text": "For questions about your data or to exercise your rights, write to contact@asso-outofbounds.fr. The association will specify retention periods and the identity of the responsible party before launch."
       }
     ]
   }

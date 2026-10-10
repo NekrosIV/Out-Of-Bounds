@@ -79,47 +79,47 @@
   },
   "legal": {
     "title": "Mentions légales",
-    "description": "Informations sur l’éditeur du site Out of Bounds. Document préparatoire à compléter avant mise en ligne.",
-    "notice": "Document préparatoire non validé juridiquement. Les informations suivantes doivent être complétées et vérifiées avant toute publication du site.",
+    "description": "Informations légales relatives au site Out of Bounds.",
+    "notice": "Avant toute mise en ligne publique, l’association doit compléter et vérifier ses informations d’identification et celles de l’hébergeur.",
     "sections": [
       {
         "title": "Éditeur",
-        "text": "Out of Bounds est une association informatique. La dénomination juridique complète, le siège social, les identifiants applicables et les coordonnées officielles restent à renseigner."
+        "text": "Out of Bounds est une association informatique. Pour toute question relative au site, vous pouvez écrire à contact@asso-outofbounds.fr. La dénomination juridique complète, le siège social et les identifiants applicables seront ajoutés avant publication."
       },
       {
         "title": "Responsabilité de publication",
-        "text": "L’identité et la qualité du responsable de publication doivent être fournies par l’association."
+        "text": "L’identité et la qualité de la personne responsable de la publication seront indiquées lorsque l’association les aura confirmées."
       },
       {
         "title": "Hébergement",
-        "text": "L’hébergement n’est pas encore confirmé. Les informations légales de l’hébergeur retenu seront ajoutées avant la mise en ligne."
+        "text": "Le site n’est pas encore déployé. Les coordonnées et informations légales de l’hébergeur retenu seront publiées avant sa mise en ligne."
       },
       {
         "title": "Contenus et droits",
-        "text": "Les droits sur les textes, logos et captures doivent être vérifiés par l’association. Les notices de licence des composants techniques libres sont conservées dans le dépôt."
+        "text": "Les textes, éléments graphiques et captures présentés sur ce site ne peuvent être réutilisés sans autorisation, sauf disposition légale ou licence applicable."
       }
     ]
   },
   "privacy": {
     "title": "Confidentialité",
-    "description": "Fonctionnement du site Out of Bounds en matière de confidentialité. Document préparatoire.",
-    "notice": "Document préparatoire à faire valider avant mise en ligne, notamment après le choix de l’hébergement et des coordonnées de contact.",
+    "description": "Informations sur le traitement des données par le site Out of Bounds.",
+    "notice": "Cette page décrit la version actuelle du site. Elle sera mise à jour avant publication si les modalités d’hébergement ou les fonctionnalités évoluent.",
     "sections": [
       {
-        "title": "Un site de consultation",
-        "text": "Cette version du site ne propose ni compte public ni formulaire de contact. Elle n’intègre aucun outil de mesure d’audience ou de suivi publicitaire. Les polices sont servies avec le site."
+        "title": "Données traitées par le site",
+        "text": "Le site est actuellement conçu pour la consultation : il ne propose ni compte public ni formulaire. Sa configuration ne charge pas d’outil de mesure d’audience, de publicité ni de ressource tierce."
       },
       {
-        "title": "Données techniques de l’hébergement",
-        "text": "Les éventuels journaux techniques, leurs finalités, leurs durées de conservation et les garanties du prestataire devront être précisés une fois l’hébergeur choisi."
+        "title": "Cookies et stockage local",
+        "text": "La configuration actuelle ne dépose pas de cookie et n’utilise pas de stockage local pour les visiteurs. Si cette situation change, cette page précisera la finalité concernée et, lorsque nécessaire, les modalités de consentement."
       },
       {
-        "title": "Liens externes et contact",
-        "text": "Les liens externes éventuellement configurés mènent à des services disposant de leurs propres règles. Les modalités de traitement des demandes adressées à l’association restent à définir."
+        "title": "Hébergement et messages envoyés par e-mail",
+        "text": "Lors de la mise en ligne, l’hébergeur peut traiter des données techniques nécessaires au fonctionnement et à la sécurité du service, notamment dans ses journaux. Les messages adressés à contact@asso-outofbounds.fr sont reçus par l’association afin de répondre aux demandes."
       },
       {
         "title": "Exercer ses droits",
-        "text": "Le point de contact officiel et les modalités d’exercice des droits applicables doivent encore être renseignés par l’association."
+        "text": "Pour toute question relative à vos données ou pour exercer vos droits, écrivez à contact@asso-outofbounds.fr. L’association précisera les délais de conservation et l’identité du responsable avant publication."
       }
     ]
   }
