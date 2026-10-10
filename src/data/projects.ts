@@ -28,6 +28,11 @@ export async function getTranslation(project: Project) {
   );
 }
 
+export function projectMediaThumbUrl(src: string) {
+  const thumb = src.replace(/\.(png|jpg|jpeg|webp)$/, '-thumb.webp');
+  return import.meta.env.DEV ? `${thumb}/` : thumb;
+}
+
 export function projectMediaUrl(src: string) {
   // A trailing slash lets Astro's dev router handle media paths before Vite's static-file middleware.
   return import.meta.env.DEV ? `${src}/` : src;

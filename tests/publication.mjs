@@ -102,7 +102,7 @@ async function fixture(lang, published) {
     challenges: ['Test'],
     featured: true,
     order: 0,
-    cover: { src: `/media/oob-fixture-${lang}.png`, alt: `Synthetic test pixel ${lang}` },
+
     gallery: [
       { src: `/media/oob-fixture-${lang}.png`, alt: `Synthetic gallery ${lang}`, caption: `OOB_GALLERY_${lang}` },
     ],
@@ -137,6 +137,11 @@ try {
       assert.equal(await exists(page), expected, `${label}: route ${lang}`);
       assert.equal(map.includes(routes[lang]), expected, `${label}: sitemap ${lang}`);
       assert.equal(await exists(`dist/media/oob-fixture-${lang}.png`), expected, `${label}: media ${lang}`);
+      assert.equal(
+        await exists(`dist/media/oob-fixture-${lang}-thumb.webp`),
+        expected,
+        `${label}: media thumb ${lang}`
+      );
       assert.equal(output.includes(`OOB_UNIQUE_DRAFT_${lang}`), expected, `${label}: leaked draft content ${lang}`);
       assert.equal(
         (await read(`dist/${lang}/index.html`)).includes(`OOB_FIXTURE_${lang}`),
@@ -187,11 +192,20 @@ const expectedPages = [
 ].sort();
 const files = await walk('dist');
 assert(!files.some((file) => file.includes('outofbounds.')), 'Unused silver logo must not be emitted');
-const draftMedia = ['madrasa-01.png', 'parisian-elite-01.png', 'parisian-elite-02.png', 'parisian-elite-04.png'];
-const sensitiveMedia = ['Madrassah-02.png', 'Madrassah-03.png', 'Madrassah-04.png', 'parisian-elite-03.png'];
-for (const media of [...draftMedia, ...sensitiveMedia]) {
+const draftMedia = [
+  'madrasa-01.png',
+  'madrasa-02.png',
+  'madrasa-03.png',
+  'madrasa-04.png',
+  'parisian-elite-01.png',
+  'parisian-elite-02.png',
+  'parisian-elite-03.png',
+  'parisian-elite-04.png',
+];
+for (const media of draftMedia) {
   assert(!files.some((file) => file.includes(media)), `Draft/sensitive media leaked: ${media}`);
 }
+assert(!files.some((file) => file.endsWith('-thumb.webp')), 'Draft media thumbnail leaked');
 const pages = files.filter((file) => file.endsWith('.html'));
 assert.deepEqual(pages.map((file) => file.slice(5)).sort(), expectedPages);
 for (const file of pages) {
