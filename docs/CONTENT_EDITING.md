@@ -47,7 +47,7 @@ Ajouter ensuite la présentation détaillée en Markdown, sans H1 supplémentair
 Le titre principal est généré par le template. `seoTitle` et `seoDescription`
 sont facultatifs : à défaut, le titre et la description courte sont utilisés.
 Ne pas ajouter de HTML actif, de script, d’embed ou d’image dans le corps : les
-médias doivent passer par `cover` et `gallery` pour suivre la publication.
+médias doivent passer uniquement par `gallery` pour suivre la publication.
 
 Le nom de fichier CMS est `{projectId}.md`. `projectId` doit rester stable et
 identique entre traductions ; `slug` peut être différent. Identifiants et slugs
@@ -77,16 +77,15 @@ il est normal que les quatre fiches initiales n’y existent pas. Un enregistrem
 CMS ne mettra le site à jour qu’après un futur rebuild ; aucun déploiement
 automatique n’est configuré par cette mission.
 
-## Ajouter couverture et galerie sans toucher au template
+## Ajouter une galerie sans toucher au template
 
 Déposer une image PNG/JPEG/WebP dans `src/data/project-media/`, ou l’envoyer via
 le champ CMS. Nom en minuscules, sans espace ni sous-dossier. Exemple :
 
 ```yaml
-cover:
-  src: /media/madrasa-vue-generale.webp
-  alt: Description précise de la capture anonymisée
 gallery:
+  - src: /media/madrasa-vue-generale.webp
+    alt: Description précise de la capture anonymisée
   - src: /media/madrasa-presences.webp
     alt: Description de l’écran et de son intérêt
     caption: Légende facultative
@@ -96,7 +95,9 @@ Le `src` commence par `/media/`, mais le fichier source n’est **pas** dans
 `public/media/`. La route de média copie seulement les fichiers référencés par
 une fiche publiée (ou par un brouillon en DEV). Une image manquante référencée
 fait échouer le build plutôt que produire un lien cassé. Les images non
-référencées ne sortent pas dans `dist/`.
+référencées ne sortent pas dans `dist/`. Les captures sont affichées uniquement
+dans la galerie interactive de la fiche projet : elles ne servent ni de carte ni
+de masthead.
 
 **Règles de confidentialité :** ne jamais déposer de secret, de capture réelle
 d’élève/famille, ni de client/chauffeur/réservation/paiement/déplacement. Utiliser
