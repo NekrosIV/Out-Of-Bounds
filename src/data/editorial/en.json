@@ -40,7 +40,7 @@
     "empty": "Our official contact details will appear here once confirmed."
   },
   "nav": { "home": "Home", "about": "About", "approach": "Our approach", "projects": "Projects", "contact": "Contact" },
-  "footer": { "tagline": "Learn. Share. Build.", "legal": "Legal notice", "privacy": "Privacy" },
+  "footer": { "tagline": "Learn. Build. Share.", "legal": "Legal notice", "privacy": "Privacy" },
   "labels": {
     "draft": "Draft — local preview, pending review",
     "context": "The context",
