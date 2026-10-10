@@ -187,6 +187,11 @@ const expectedPages = [
 ].sort();
 const files = await walk('dist');
 assert(!files.some((file) => file.includes('outofbounds.')), 'Unused silver logo must not be emitted');
+const draftMedia = ['madrasa-01.png', 'parisian-elite-01.png', 'parisian-elite-02.png', 'parisian-elite-04.png'];
+const sensitiveMedia = ['Madrassah-02.png', 'Madrassah-03.png', 'Madrassah-04.png', 'parisian-elite-03.png'];
+for (const media of [...draftMedia, ...sensitiveMedia]) {
+  assert(!files.some((file) => file.includes(media)), `Draft/sensitive media leaked: ${media}`);
+}
 const pages = files.filter((file) => file.endsWith('.html'));
 assert.deepEqual(pages.map((file) => file.slice(5)).sort(), expectedPages);
 for (const file of pages) {
