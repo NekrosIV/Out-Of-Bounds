@@ -3,7 +3,8 @@ import { render } from 'astro:content';
 import PageLayout from '~/layouts/PageLayout.astro';
 import ProjectCards from '~/components/ProjectCards.astro';
 import ProjectPlaceholder from '~/components/ProjectPlaceholder.astro';
-import { getProjects, getTranslation, projectPath, projectMediaUrl, type Project } from '~/data/projects';
+import Gallery from '~/components/widgets/Gallery.astro';
+import { getProjects, getTranslation, projectPath, type Project } from '~/data/projects';
 import { getEditorial, listPath, otherLocale, type Locale } from '~/data/site';
 interface Props {
   project: Project;
@@ -46,31 +47,18 @@ if (p.published && translation) alternates.push({ lang: translation.data.lang, p
           </ul>{!p.published && <p class="draft-label">{t.labels.draft}</p>}
         </div>
       </div>
-      {
-        p.cover ? (
-          <figure class="project-masthead__cover">
-            <>
-              <img src={projectMediaUrl(p.cover.src)} alt={p.cover.alt} width="1200" height="675" />
-              <figcaption>
-                {p.title} / {t.labels.gallery}
-              </figcaption>
-            </>
-          </figure>
-        ) : (
-          <div class:list={['project-masthead__plate', `project-masthead__plate--${p.projectId}`]} aria-hidden="true">
-            <ProjectPlaceholder projectId={p.projectId} order={p.order} />
-            <>
-              <span class="project-masthead__plate-letter">{p.title.slice(0, 1)}</span>
-              <span class="project-masthead__plate-label">
-                OUT OF BOUNDS
-                <br />
-                PROJECT FILE / {String(p.order).padStart(2, '0')}
-              </span>
-              <span class="project-masthead__plate-line" />
-            </>
-          </div>
-        )
-      }
+      <div class:list={['project-masthead__plate', `project-masthead__plate--${p.projectId}`]} aria-hidden="true">
+        <ProjectPlaceholder projectId={p.projectId} order={p.order} />
+        <>
+          <span class="project-masthead__plate-letter">{p.title.slice(0, 1)}</span>
+          <span class="project-masthead__plate-label">
+            OUT OF BOUNDS
+            <br />
+            PROJECT FILE / {String(p.order).padStart(2, '0')}
+          </span>
+          <span class="project-masthead__plate-line"></span>
+        </>
+      </div>
     </div>
   </div>
   <div class="oob-section oob-container project-detail">
@@ -93,14 +81,7 @@ if (p.published && translation) alternates.push({ lang: translation.data.lang, p
   <section class:list={['oob-section oob-container gallery-section', { 'gallery-section--empty': !p.gallery.length }]}>
     <h2 class="section-heading">{t.labels.gallery}</h2>{
       p.gallery.length ? (
-        <div class="gallery">
-          {p.gallery.map((image) => (
-            <figure>
-              <img src={projectMediaUrl(image.src)} alt={image.alt} loading="lazy" width="1200" height="675" />
-              {image.caption && <figcaption>{image.caption}</figcaption>}
-            </figure>
-          ))}
-        </div>
+        <Gallery images={p.gallery} lang={p.lang} />
       ) : (
         <div class="gallery-empty-state">
           <p class="empty-state">{t.labels.noImages}</p>

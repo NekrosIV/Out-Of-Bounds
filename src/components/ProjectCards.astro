@@ -1,5 +1,5 @@
 ---
-import { projectPath, projectMediaUrl, type Project } from '~/data/projects';
+import { projectPath, type Project } from '~/data/projects';
 import { getEditorial, type Locale } from '~/data/site';
 import ProjectPlaceholder from '~/components/ProjectPlaceholder.astro';
 interface Props {
@@ -16,43 +16,33 @@ const t = getEditorial(lang);
       {projects.map((project) => (
         <article class="project-card" data-project={project.data.projectId}>
           <div class="project-cover">
-            {project.data.cover ? (
-              <img
-                src={projectMediaUrl(project.data.cover.src)}
-                alt={project.data.cover.alt}
-                width="1200"
-                height="675"
-                loading="lazy"
-              />
-            ) : (
-              <div
-                class:list={['project-cover__composition', `project-cover__composition--${project.data.projectId}`]}
-                aria-hidden="true"
-              >
-                <ProjectPlaceholder projectId={project.data.projectId} order={project.data.order} />
-                <span class="project-cover__kicker">
-                  OUT OF BOUNDS / PROJECT {String(project.data.order).padStart(2, '0')}
-                </span>
-                <span class="project-cover__monogram">{project.data.title.slice(0, 1)}</span>
-                <span class="project-cover__name">{project.data.title}</span>
-                <span class="project-cover__orbit" />
-                <span class="project-cover__axis">
-                  {lang === 'fr' ? (
-                    <>
-                      ÉTUDE
-                      <br />
-                      DE PROJET
-                    </>
-                  ) : (
-                    <>
-                      FIELD
-                      <br />
-                      STUDY
-                    </>
-                  )}
-                </span>
-              </div>
-            )}
+            <div
+              class:list={['project-cover__composition', `project-cover__composition--${project.data.projectId}`]}
+              aria-hidden="true"
+            >
+              <ProjectPlaceholder projectId={project.data.projectId} order={project.data.order} />
+              <span class="project-cover__kicker">
+                OUT OF BOUNDS / PROJECT {String(project.data.order).padStart(2, '0')}
+              </span>
+              <span class="project-cover__monogram">{project.data.title.slice(0, 1)}</span>
+              <span class="project-cover__name">{project.data.title}</span>
+              <span class="project-cover__orbit" />
+              <span class="project-cover__axis">
+                {lang === 'fr' ? (
+                  <>
+                    ÉTUDE
+                    <br />
+                    DE PROJET
+                  </>
+                ) : (
+                  <>
+                    FIELD
+                    <br />
+                    STUDY
+                  </>
+                )}
+              </span>
+            </div>
           </div>
           <div class="project-card-body">
             <div class="project-card__heading">
