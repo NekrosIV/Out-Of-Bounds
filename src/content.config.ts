@@ -95,7 +95,6 @@ const projects = defineCollection({
     published: z.boolean().default(false),
     featured: z.boolean().default(false),
     order: z.number().int().default(100),
-    cover: projectImage.optional(),
     gallery: z.array(projectImage).default([]),
     seoTitle: z.string().optional(),
     seoDescription: z.string().optional(),

@@ -114,6 +114,11 @@ content:
           - { name: navigation, label: Navigation principale, type: string, required: true }
           - { name: language, label: Changement de langue, type: string, required: true }
           - { name: preview, label: Aperçu local, type: string, required: true }
+          - { name: galleryOpen, label: Ouvrir l'image, type: string, required: true }
+          - { name: galleryClose, label: Fermer la galerie, type: string, required: true }
+          - { name: galleryPrev, label: Image précédente, type: string, required: true }
+          - { name: galleryNext, label: Image suivante, type: string, required: true }
+          - { name: galleryImageOf, label: Image X sur Y, type: string, required: true }
       - { name: seo, label: Référencement de l’accueil, component: section }
       - { name: legal, label: Mentions légales à compléter, component: legal }
       - { name: privacy, label: Confidentialité à compléter, component: legal }
@@ -175,7 +180,6 @@ content:
       - &features { name: features, label: Domaines fonctionnels, type: string, list: true, required: true }
       - &technologies { name: technologies, label: Technologies vérifiées, type: string, list: true, required: true }
       - &challenges { name: challenges, label: Défis et apprentissages, type: text, list: true, required: true }
-      - &cover { name: cover, label: Couverture facultative, component: image }
       - &gallery { name: gallery, label: Galerie facultative, component: image, list: true }
       - &seoTitle { name: seoTitle, label: Titre SEO facultatif, type: string }
       - &seoDescription { name: seoDescription, label: Description SEO facultative, type: text }
@@ -183,7 +187,7 @@ content:
           name: body,
           label: Présentation détaillée,
           type: rich-text,
-          description: Ne pas insérer de média dans le texte. Utiliser couverture ou galerie pour respecter les règles de publication.,
+          description: Ne pas insérer de média dans le texte. Utiliser la galerie pour respecter les règles de publication.,
         }
 
   - name: projects-en
@@ -208,7 +212,6 @@ content:
       - *features
       - *technologies
       - *challenges
-      - *cover
       - *gallery
       - *seoTitle
       - *seoDescription
