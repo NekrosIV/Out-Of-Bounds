@@ -20,10 +20,19 @@ challenges:
 published: false
 featured: true
 order: 1
-cover:
-  src: /media/madrasa-01.png
-  alt: Administration dashboard and overview of Madrasa
-gallery: []
+gallery:
+  - src: /media/madrasa-01.png
+    alt: 'Administration dashboard and overview of Madrasa'
+    caption: 'Administration dashboard'
+  - src: /media/madrasa-02.png
+    alt: 'Pupil and class management'
+    caption: 'Pupil management'
+  - src: /media/madrasa-03.png
+    alt: 'Attendance and absence tracking'
+    caption: 'Attendance tracking'
+  - src: /media/madrasa-04.png
+    alt: 'Grades and report cards'
+    caption: 'Grades and report cards'
 seoTitle: Madrasa — school management
 seoDescription: Explore Madrasa, a school management project presented by the Out of Bounds computing association.
 ---

@@ -20,10 +20,19 @@ challenges:
 published: false
 featured: true
 order: 1
-cover:
-  src: /media/madrasa-01.png
-  alt: Tableau de bord d'administration et vue d'ensemble de Madrasa
-gallery: []
+gallery:
+  - src: /media/madrasa-01.png
+    alt: "Tableau de bord d'administration et vue d'ensemble de Madrasa"
+    caption: "Tableau de bord d'administration"
+  - src: /media/madrasa-02.png
+    alt: 'Gestion des élèves et des classes'
+    caption: 'Gestion des élèves'
+  - src: /media/madrasa-03.png
+    alt: 'Suivi des présences et des absences'
+    caption: 'Suivi des présences'
+  - src: /media/madrasa-04.png
+    alt: 'Notes et bulletins scolaires'
+    caption: 'Notes et bulletins'
 seoTitle: Madrasa — gestion scolaire
 seoDescription: Découvrez Madrasa, un projet de gestion scolaire présenté par l’association informatique Out of Bounds.
 ---
