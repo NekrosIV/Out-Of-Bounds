@@ -39,8 +39,18 @@
     "description": "Conversation is part of how we learn. This is where you will find ways to follow the collective and get in touch.",
     "empty": "Our official contact details will appear here once confirmed."
   },
-  "nav": { "home": "Home", "about": "About", "approach": "Our approach", "projects": "Projects", "contact": "Contact" },
-  "footer": { "tagline": "Learn. Build. Share.", "legal": "Legal notice", "privacy": "Privacy" },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "approach": "Our approach",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "footer": {
+    "tagline": "Learn. Build. Share.",
+    "legal": "Legal notice",
+    "privacy": "Privacy"
+  },
   "labels": {
     "draft": "Draft — local preview, pending review",
     "context": "The context",
@@ -56,7 +66,12 @@
     "menu": "Open or close the menu",
     "navigation": "Main navigation",
     "language": "Read in French",
-    "preview": "Local working version · copy must be reviewed before launch"
+    "preview": "Local working version · copy must be reviewed before launch",
+    "galleryOpen": "Enlarge image",
+    "galleryClose": "Close gallery",
+    "galleryPrev": "Previous image",
+    "galleryNext": "Next image",
+    "galleryImageOf": "Image {current} of {total}"
   },
   "seo": {
     "title": "Learn by creating",

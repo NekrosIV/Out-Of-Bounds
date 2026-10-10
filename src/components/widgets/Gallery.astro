@@ -1,157 +1,762 @@
 ---
-import { Icon } from 'astro-icon/components';
-import Image from '~/components/common/Image.astro';
-import Headline from '~/components/ui/Headline.astro';
-import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-import type { Gallery as Props } from '~/types';
+import { projectMediaUrl, projectMediaThumbUrl } from '~/data/projects';
+import { getEditorial, type Locale } from '~/data/site';
 
-// Image grid with an optional lightbox built on the native <dialog>: no
-// library, keyboard friendly (Escape closes, arrows navigate), works without
-// JavaScript (the images are simply not clickable).
+interface Props {
+  images: { src: string; alt: string; caption?: string }[];
+  lang: Locale;
+}
 
-const {
-  title = await Astro.slots.render('title'),
-  subtitle = await Astro.slots.render('subtitle'),
-  tagline = await Astro.slots.render('tagline'),
-  images = [],
-  columns = 3,
-  lightbox = true,
-
-  id,
-  isDark = false,
-  classes = {},
-  bg = await Astro.slots.render('bg'),
-} = Astro.props;
-
-const columnsClass =
-  columns === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : columns === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
+const { images, lang } = Astro.props;
+const t = getEditorial(lang);
+const hasMultiple = images.length > 1;
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
-  <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
-
-  <aw-gallery>
-    <ul class:list={['grid grid-cols-1 gap-4 md:gap-6 list-none', columnsClass]}>
-      {
-        images.map(({ src, alt, caption, href }, index) => (
-          <li class="intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-            <figure>
-              <button
-                type="button"
-                class="group block w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                data-aw-gallery-open={lightbox ? index : undefined}
-                disabled={!lightbox}
-                aria-label={lightbox ? `Open image: ${alt || caption || index + 1}` : undefined}
-              >
-                <Image
-                  class="aspect-[4/3] w-full object-cover transition group-hover:scale-[1.03]"
-                  widths={[400, 640]}
-                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px"
-                  width={400}
-                  height={300}
-                  layout="cover"
-                  format="webp"
-                  src={src}
-                  alt={alt || ''}
-                />
-              </button>
-              {caption && (
-                <figcaption class="mt-2 text-sm text-muted">
-                  {href ? (
-                    <a href={href} class="inline-flex items-center gap-1 hover:text-primary hover:underline">
-                      {caption}
-                      <Icon name="tabler:arrow-up-right" class="h-3.5 w-3.5" />
-                    </a>
-                  ) : (
-                    caption
-                  )}
-                </figcaption>
-              )}
-            </figure>
-          </li>
-        ))
-      }
-    </ul>
-
+<oob-gallery class="oob-gallery-wrapper" data-enlarge-label={t.labels.galleryOpen}>
+  <!-- Fallback Grid (No-JS) -->
+  <div class="gallery gallery-fallback">
     {
-      lightbox && (
-        <dialog
-          class="m-auto max-h-[92vh] max-w-[92vw] rounded-lg bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm open:flex open:flex-col"
-          aria-label="Image viewer"
-        >
-          <form method="dialog" class="absolute right-2 top-2 z-10">
+      images.map((image, index) => (
+        <figure class="gallery-item">
+          <button
+            type="button"
+            class="gallery-item__button"
+            data-gallery-index={index}
+            aria-label={`${t.labels.galleryOpen}: ${image.alt}`}
+          >
+            <img
+              src={projectMediaUrl(image.src)}
+              alt={image.alt}
+              loading="lazy"
+              width="1200"
+              height="675"
+              class="gallery-item__img"
+            />
+            <span class="gallery-item__enlarge" aria-hidden="true">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+            </span>
+          </button>
+          {image.caption && <figcaption>{image.caption}</figcaption>}
+        </figure>
+      ))
+    }
+  </div>
+
+  <!-- Enhanced Carousel (JS) -->
+  <div class="gallery-carousel" aria-hidden="true">
+    <div class="gallery-carousel__main">
+      <button type="button" class="gallery-carousel__enlarge" data-gallery-enlarge aria-label={t.labels.galleryOpen}>
+        <img
+          class="gallery-carousel__active-img"
+          src={projectMediaUrl(images[0].src)}
+          alt={images[0].alt}
+          loading="lazy"
+          width="1200"
+          height="675"
+        />
+        <span class="gallery-carousel__enlarge-icon" aria-hidden="true">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg
+          >
+        </span>
+      </button>
+      {
+        hasMultiple && (
+          <>
             <button
-              type="submit"
-              class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
-              aria-label="Close"
+              type="button"
+              class="gallery-carousel__nav gallery-carousel__nav--prev"
+              data-carousel-prev
+              aria-label={t.labels.galleryPrev}
             >
-              <Icon name="tabler:x" class="h-5 w-5" />
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
             </button>
-          </form>
-          <button
-            type="button"
-            class="absolute left-2 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
-            data-aw-gallery-prev
-            aria-label="Previous image"
-          >
-            <Icon name="tabler:chevron-left" class="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            class="absolute right-2 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
-            data-aw-gallery-next
-            aria-label="Next image"
-          >
-            <Icon name="tabler:chevron-right" class="h-5 w-5" />
-          </button>
-          <img data-aw-gallery-img class="max-h-[85vh] w-auto rounded-lg object-contain" alt="" />
-          <p data-aw-gallery-caption class="mt-2 text-center text-sm text-white/90" />
-        </dialog>
+            <button
+              type="button"
+              class="gallery-carousel__nav gallery-carousel__nav--next"
+              data-carousel-next
+              aria-label={t.labels.galleryNext}
+            >
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+            <div class="gallery-carousel__counter" aria-live="polite">
+              {t.labels.galleryImageOf.replace('{current}', '1').replace('{total}', String(images.length))}
+            </div>
+          </>
+        )
+      }
+    </div>
+    <p class="gallery-carousel__caption">{images[0].caption || images[0].alt}</p>
+    {
+      hasMultiple && (
+        <div class="gallery-carousel__thumbnails">
+          {images.map((image, index) => (
+            <button
+              type="button"
+              class="gallery-carousel__thumb"
+              data-carousel-thumb={index}
+              aria-label={`${t.labels.galleryOpen}: ${image.alt}`}
+              aria-current={index === 0 ? 'true' : 'false'}
+            >
+              <img src={projectMediaThumbUrl(image.src)} alt="" loading="lazy" width="120" height="68" />
+            </button>
+          ))}
+        </div>
       )
     }
-  </aw-gallery>
-</WidgetWrapper>
+  </div>
+
+  <!-- Lightbox -->
+  <dialog class="gallery-lightbox" aria-label={t.labels.gallery}>
+    <div class="gallery-lightbox__backdrop" data-gallery-close></div>
+    <div class="gallery-lightbox__content">
+      <div class="gallery-lightbox__header">
+        <span class="gallery-lightbox__counter" aria-live="polite">
+          {
+            hasMultiple
+              ? t.labels.galleryImageOf.replace('{current}', '1').replace('{total}', String(images.length))
+              : ''
+          }
+        </span>
+        <button type="button" class="gallery-lightbox__close" data-gallery-close aria-label={t.labels.galleryClose}>
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg
+          >
+        </button>
+      </div>
+
+      <div class="gallery-lightbox__body">
+        {
+          hasMultiple && (
+            <button
+              type="button"
+              class="gallery-lightbox__nav gallery-lightbox__nav--prev"
+              data-lightbox-prev
+              aria-label={t.labels.galleryPrev}
+            >
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+          )
+        }
+
+        <div class="gallery-lightbox__image-container">
+          <img
+            class="gallery-lightbox__active-img"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt=""
+          />
+        </div>
+
+        {
+          hasMultiple && (
+            <button
+              type="button"
+              class="gallery-lightbox__nav gallery-lightbox__nav--next"
+              data-lightbox-next
+              aria-label={t.labels.galleryNext}
+            >
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          )
+        }
+      </div>
+
+      <div class="gallery-lightbox__footer">
+        <p class="gallery-lightbox__caption"></p>
+      </div>
+    </div>
+  </dialog>
+</oob-gallery>
 
 <script>
-  class AwGallery extends HTMLElement {
+  class OobGallery extends HTMLElement {
     connectedCallback() {
+      this.setAttribute('data-enhanced', 'true');
+      const carousel = this.querySelector('.gallery-carousel');
+      if (carousel) carousel.removeAttribute('aria-hidden');
+
       const dialog = this.querySelector<HTMLDialogElement>('dialog');
       if (!dialog) return;
-      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-aw-gallery-open]')];
-      const img = dialog.querySelector<HTMLImageElement>('[data-aw-gallery-img]')!;
-      const caption = dialog.querySelector<HTMLElement>('[data-aw-gallery-caption]')!;
-      let current = 0;
-      const show = (index: number) => {
-        current = (index + buttons.length) % buttons.length;
-        const source = buttons[current].querySelector('img');
-        if (!source) return;
-        // Use the largest candidate of the responsive image for the viewer.
-        const candidates = (source.srcset || '')
-          .split(',')
-          .map((c) => c.trim().split(' ')[0])
-          .filter(Boolean);
-        img.src = candidates[candidates.length - 1] || source.currentSrc || source.src;
-        img.alt = source.alt;
-        caption.textContent =
-          buttons[current].closest('figure')?.querySelector('figcaption')?.textContent ?? source.alt;
+
+      // Data from fallback grid
+      const fallbackItems = Array.from(this.querySelectorAll('.gallery-item'));
+      const imagesData = fallbackItems.map((item) => {
+        const img = item.querySelector('img');
+        const caption = item.querySelector('figcaption');
+        return {
+          src: img?.src || '',
+          alt: img?.alt || '',
+          caption: caption?.textContent || img?.alt || '',
+        };
+      });
+
+      const total = imagesData.length;
+      const hasMultiple = total > 1;
+      let currentIndex = 0;
+      let lastFocusedElement: HTMLElement | null = null;
+
+      // Carousel Elements
+      const carouselMainImg = this.querySelector<HTMLImageElement>('.gallery-carousel__active-img');
+      const carouselCaption = this.querySelector<HTMLElement>('.gallery-carousel__caption');
+      const carouselCounter = this.querySelector<HTMLElement>('.gallery-carousel__counter');
+      const carouselThumbs = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-carousel-thumb]'));
+      const carouselPrev = this.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+      const carouselNext = this.querySelector<HTMLButtonElement>('[data-carousel-next]');
+      const carouselEnlarge = this.querySelector<HTMLButtonElement>('[data-gallery-enlarge]');
+      const enlargeLabel = this.getAttribute('data-enlarge-label') || 'Enlarge image';
+
+      // Lightbox Elements
+      const lightboxMainImg = this.querySelector<HTMLImageElement>('.gallery-lightbox__active-img');
+      const lightboxCaption = this.querySelector<HTMLElement>('.gallery-lightbox__caption');
+      const lightboxCounter = this.querySelector<HTMLElement>('.gallery-lightbox__counter');
+      const lightboxPrev = this.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+      const lightboxNext = this.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+      const closeBtns = Array.from(this.querySelectorAll<HTMLElement>('[data-gallery-close]'));
+
+      const counterTemplate = carouselCounter?.textContent?.trim().replace(/\d+/, '{current}') || '{current} / {total}';
+
+      const updateView = (index: number) => {
+        currentIndex = (index + total) % total;
+        const data = imagesData[currentIndex];
+
+        // Update Carousel
+        if (carouselMainImg) {
+          carouselMainImg.src = data.src;
+          carouselMainImg.alt = data.alt;
+        }
+        if (carouselCaption) carouselCaption.textContent = data.caption;
+        if (carouselEnlarge) carouselEnlarge.setAttribute('aria-label', `${enlargeLabel}: ${data.alt}`);
+        if (hasMultiple && carouselCounter) {
+          carouselCounter.textContent = counterTemplate
+            .replace('{current}', String(currentIndex + 1))
+            .replace('{total}', String(total));
+        }
+        carouselThumbs.forEach((thumb, i) => {
+          thumb.setAttribute('aria-current', i === currentIndex ? 'true' : 'false');
+        });
+
+        // Update Lightbox
+        if (lightboxMainImg) {
+          lightboxMainImg.src = data.src;
+          lightboxMainImg.alt = data.alt;
+        }
+        if (lightboxCaption) lightboxCaption.textContent = data.caption;
+        if (hasMultiple && lightboxCounter) {
+          lightboxCounter.textContent = counterTemplate
+            .replace('{current}', String(currentIndex + 1))
+            .replace('{total}', String(total));
+        }
       };
-      buttons.forEach((button, index) =>
-        button.addEventListener('click', () => {
-          show(index);
-          dialog.showModal();
-        })
-      );
-      dialog.querySelector('[data-aw-gallery-prev]')?.addEventListener('click', () => show(current - 1));
-      dialog.querySelector('[data-aw-gallery-next]')?.addEventListener('click', () => show(current + 1));
-      dialog.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowLeft') show(current - 1);
-        if (event.key === 'ArrowRight') show(current + 1);
+
+      updateView(0);
+
+      // Carousel Interactions
+      if (hasMultiple) {
+        carouselPrev?.addEventListener('click', () => updateView(currentIndex - 1));
+        carouselNext?.addEventListener('click', () => updateView(currentIndex + 1));
+        carouselThumbs.forEach((thumb, i) => {
+          thumb.addEventListener('click', () => updateView(i));
+        });
+      }
+
+      // Lightbox Interactions
+      const openDialog = () => {
+        lastFocusedElement = document.activeElement as HTMLElement;
+        updateView(currentIndex);
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+
+        if (hasMultiple && lightboxNext) {
+          lightboxNext.focus();
+        } else {
+          closeBtns[1]?.focus();
+        }
+      };
+
+      const closeDialog = () => {
+        dialog.close();
+        document.body.style.overflow = '';
+        if (lastFocusedElement) {
+          lastFocusedElement.focus();
+        }
+      };
+
+      carouselEnlarge?.addEventListener('click', openDialog);
+
+      // Also allow opening from fallback grid if JS loads late
+      const fallbackButtons = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-gallery-index]'));
+      fallbackButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const index = parseInt(btn.getAttribute('data-gallery-index') || '0', 10);
+          currentIndex = index;
+          openDialog();
+        });
       });
-      // Click on the backdrop closes the viewer.
-      dialog.addEventListener('click', (event) => {
-        if (event.target === dialog) dialog.close();
+
+      closeBtns.forEach((btn) => btn.addEventListener('click', closeDialog));
+
+      if (hasMultiple) {
+        lightboxPrev?.addEventListener('click', () => updateView(currentIndex - 1));
+        lightboxNext?.addEventListener('click', () => updateView(currentIndex + 1));
+      }
+
+      dialog.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeDialog();
+        } else if (hasMultiple) {
+          if (e.key === 'ArrowLeft') updateView(currentIndex - 1);
+          if (e.key === 'ArrowRight') updateView(currentIndex + 1);
+        }
       });
+
+      // Touch swipe support for Lightbox
+      if (hasMultiple) {
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        dialog.addEventListener(
+          'touchstart',
+          (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+          },
+          { passive: true }
+        );
+
+        dialog.addEventListener(
+          'touchend',
+          (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const threshold = 50;
+            if (touchEndX < touchStartX - threshold) updateView(currentIndex + 1);
+            if (touchEndX > touchStartX + threshold) updateView(currentIndex - 1);
+          },
+          { passive: true }
+        );
+      }
     }
   }
-  if (!customElements.get('aw-gallery')) customElements.define('aw-gallery', AwGallery);
+
+  if (!customElements.get('oob-gallery')) {
+    customElements.define('oob-gallery', OobGallery);
+  }
 </script>
+
+<style>
+  .gallery-carousel {
+    display: none;
+  }
+
+  oob-gallery[data-enhanced='true'] .gallery-fallback {
+    display: none;
+  }
+
+  oob-gallery[data-enhanced='true'] .gallery-carousel {
+    display: block;
+  }
+
+  /* Carousel Styles */
+  .gallery-carousel__main {
+    position: relative;
+    background: var(--oob-graphite);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gallery-carousel__enlarge {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .gallery-carousel__active-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .gallery-carousel__enlarge-icon {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    background: var(--oob-graphite);
+    color: var(--oob-offwhite);
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .gallery-carousel__enlarge:hover .gallery-carousel__enlarge-icon,
+  .gallery-carousel__enlarge:focus-visible .gallery-carousel__enlarge-icon {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .gallery-carousel__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(26, 26, 26, 0.5);
+    color: var(--oob-offwhite);
+    border: none;
+    border-radius: 50%;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .gallery-carousel__nav:hover,
+  .gallery-carousel__nav:focus-visible {
+    background: var(--oob-burgundy);
+    outline: none;
+  }
+
+  .gallery-carousel__nav--prev {
+    left: 1rem;
+  }
+
+  .gallery-carousel__nav--next {
+    right: 1rem;
+  }
+
+  .gallery-carousel__counter {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(26, 26, 26, 0.7);
+    color: var(--oob-offwhite);
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    pointer-events: none;
+  }
+
+  .gallery-carousel__caption {
+    font-size: 0.875rem;
+    color: var(--oob-graphite);
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .gallery-carousel__thumbnails {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+
+  .gallery-carousel__thumb {
+    flex: 0 0 auto;
+    width: 120px;
+    height: 68px;
+    padding: 0;
+    border: 2px solid transparent;
+    background: var(--oob-graphite);
+    cursor: pointer;
+    border-radius: 2px;
+    overflow: hidden;
+    opacity: 0.6;
+    transition:
+      opacity 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .gallery-carousel__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gallery-carousel__thumb:hover,
+  .gallery-carousel__thumb:focus-visible {
+    opacity: 1;
+    outline: none;
+  }
+
+  .gallery-carousel__thumb[aria-current='true'] {
+    opacity: 1;
+    border-color: var(--oob-burgundy);
+  }
+
+  /* Fallback Grid Styles */
+  .gallery-item__button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-item__button:focus-visible {
+    outline: 2px solid var(--oob-burgundy);
+    outline-offset: 2px;
+  }
+
+  .gallery-item__enlarge {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    background: var(--oob-graphite);
+    color: var(--oob-offwhite);
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .gallery-item__button:hover .gallery-item__enlarge,
+  .gallery-item__button:focus-visible .gallery-item__enlarge {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-item__enlarge,
+    .gallery-carousel__enlarge-icon,
+    .gallery-carousel__nav,
+    .gallery-carousel__thumb {
+      transition: none;
+    }
+  }
+
+  /* Lightbox Styles */
+  .gallery-lightbox {
+    padding: 0;
+    margin: auto;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    background: transparent;
+    border: none;
+    color: var(--oob-offwhite);
+  }
+
+  .gallery-lightbox::backdrop {
+    background: rgba(26, 26, 26, 0.95);
+  }
+
+  .gallery-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gallery-lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    cursor: pointer;
+  }
+
+  .gallery-lightbox__content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+  }
+
+  .gallery-lightbox__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    flex-shrink: 0;
+  }
+
+  .gallery-lightbox__counter {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+  }
+
+  .gallery-lightbox__close {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gallery-lightbox__close:focus-visible,
+  .gallery-lightbox__nav:focus-visible {
+    outline: 2px solid var(--oob-offwhite);
+    outline-offset: 2px;
+  }
+
+  .gallery-lightbox__body {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 0;
+    position: relative;
+  }
+
+  .gallery-lightbox__nav {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  .gallery-lightbox__nav:hover,
+  .gallery-lightbox__close:hover {
+    color: var(--oob-burgundy);
+  }
+
+  .gallery-lightbox__image-container {
+    flex-grow: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+  }
+
+  .gallery-lightbox__active-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .gallery-lightbox__footer {
+    padding: 1rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .gallery-lightbox__caption {
+    font-size: 0.875rem;
+    max-width: 60ch;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .gallery-lightbox__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(26, 26, 26, 0.5);
+      border-radius: 50%;
+      padding: 0.5rem;
+    }
+    .gallery-lightbox__nav--prev {
+      left: 0.5rem;
+    }
+    .gallery-lightbox__nav--next {
+      right: 0.5rem;
+    }
+  }
+</style>

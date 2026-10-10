@@ -66,7 +66,12 @@
     "menu": "Ouvrir ou fermer le menu",
     "navigation": "Navigation principale",
     "language": "Lire en anglais",
-    "preview": "Version locale de travail · textes à valider avant mise en ligne"
+    "preview": "Version locale de travail · textes à valider avant mise en ligne",
+    "galleryOpen": "Agrandir l'image",
+    "galleryClose": "Fermer la galerie",
+    "galleryPrev": "Image précédente",
+    "galleryNext": "Image suivante",
+    "galleryImageOf": "Image {current} sur {total}"
   },
   "seo": {
     "title": "Apprendre en créant",

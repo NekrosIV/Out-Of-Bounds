@@ -83,9 +83,13 @@ try {
       await command('/url', { url: base + route });
       await js('for (const img of document.images) img.loading = "eager";');
       await js('window.scrollTo(0, document.body.scrollHeight);');
+      await js('document.querySelector("astro-dev-toolbar")?.remove()');
       await new Promise((r) => setTimeout(r, 500));
       await js('window.scrollTo(0, 0);');
       const report = await js(`return {
+        galleryItems: document.querySelectorAll('.gallery-item').length,
+        hasCover: !!document.querySelector('.project-masthead__cover'),
+        hasCardCover: !!document.querySelector('.project-cover img'),
         width: innerWidth, height: innerHeight, route: location.pathname, lang: document.documentElement.lang,
         overflow: document.documentElement.scrollWidth > innerWidth,
         h1: document.querySelectorAll('h1').length,
@@ -139,7 +143,12 @@ try {
       `);
       for (const contrast of contrasts) assert(contrast.ratio >= 4.5, `${route}: contrast ${JSON.stringify(contrast)}`);
       report.minimumSampledContrast = Math.min(...contrasts.map(({ ratio }) => ratio));
-      if (route.includes('/madrasa/') || route.includes('/parisian-elite/')) assert(report.draft);
+      if (route.includes('/madrasa/') || route.includes('/parisian-elite/')) {
+        assert(report.draft);
+        assert.equal(report.hasCover, false, 'Masthead should not have a cover image');
+        assert.equal(report.hasCardCover, false, 'Cards should not have cover images');
+        assert(report.galleryItems > 0, 'Gallery should have items');
+      }
       if (production) assert.equal(report.draft, false);
       results.push({ requested: [width, height], ...report });
       if (route === '/fr/') {
@@ -151,6 +160,76 @@ try {
       if (route === '/fr/projets/madrasa/') {
         const full = await request('GET', prefix + '/moz/screenshot/full');
         await writeFile(`/tmp/opencode/oob-project-${report.width}${suffix}.png`, Buffer.from(full, 'base64'));
+      }
+
+      if (route === '/fr/projets/madrasa/') {
+        if (noJs) {
+          const fallbackItems = await js('return document.querySelectorAll(".gallery-fallback .gallery-item").length');
+          assert.equal(fallbackItems, 4, 'no-JS exposes four gallery images');
+        } else {
+          // multi-gallery has 4 images and controls
+          const carouselData = await js(`return {
+            thumbs: document.querySelectorAll('.gallery-carousel__thumb').length,
+            hasPrev: !!document.querySelector('[data-carousel-prev]'),
+            hasNext: !!document.querySelector('[data-carousel-next]'),
+            counter: document.querySelector('.gallery-carousel__counter').textContent.trim()
+          }`);
+          assert.equal(carouselData.thumbs, 4, 'multi-gallery has 4 thumbnails');
+          assert.equal(carouselData.hasPrev, true, 'multi-gallery has prev control');
+          assert.equal(carouselData.hasNext, true, 'multi-gallery has next control');
+          assert.equal(carouselData.counter, 'Image 1 sur 4', 'counter is Image 1 sur 4');
+
+          const thumbSrc = await js('return document.querySelector(".gallery-carousel__thumb img").src');
+          assert(
+            thumbSrc.endsWith('-thumb.webp') || thumbSrc.endsWith('-thumb.webp/'),
+            'thumbnail src uses WebP derivative'
+          );
+
+          // thumbnail changes active slide/caption/counter
+          await click('[data-carousel-thumb="1"]');
+          const updatedData = await js(`return {
+            counter: document.querySelector('.gallery-carousel__counter').textContent.trim(),
+            caption: document.querySelector('.gallery-carousel__caption').textContent.trim(),
+            activeSrc: document.querySelector('.gallery-carousel__active-img').src,
+            enlargeLabel: document.querySelector('[data-gallery-enlarge]').getAttribute('aria-label')
+          }`);
+          assert.equal(updatedData.counter, 'Image 2 sur 4', 'thumbnail changes counter');
+          assert(updatedData.activeSrc.includes('madrasa-02'), 'thumbnail changes active slide');
+          assert(
+            updatedData.enlargeLabel.includes('Gestion des élèves et des classes'),
+            'active enlarge accessible name updates after thumbnail selection'
+          );
+
+          // enlarge opens dialog
+          await click('[data-gallery-enlarge]');
+          assert.equal(
+            await js('return document.querySelector(".gallery-lightbox").open'),
+            true,
+            'enlarge opens dialog'
+          );
+
+          // arrows switch lightbox image
+          await click('[data-lightbox-next]');
+          const lightboxData = await js(`return {
+            counter: document.querySelector('.gallery-lightbox__counter').textContent.trim(),
+            activeSrc: document.querySelector('.gallery-lightbox__active-img').src
+          }`);
+          assert.equal(lightboxData.counter, 'Image 3 sur 4', 'arrows switch lightbox counter');
+          assert(lightboxData.activeSrc.includes('madrasa-03'), 'arrows switch lightbox image');
+
+          // Escape closes and returns focus
+          await key('\uE00C'); // Escape
+          assert.equal(
+            await js('return document.querySelector(".gallery-lightbox").open'),
+            false,
+            'Escape closes dialog'
+          );
+          assert.equal(
+            await js('return document.activeElement.hasAttribute("data-gallery-enlarge")'),
+            true,
+            'Escape returns focus'
+          );
+        }
       }
     }
     await command('/url', { url: base + '/fr/' });
