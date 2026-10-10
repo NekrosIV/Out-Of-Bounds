@@ -1,26 +1,13 @@
 ---
 interface Props {
-  projectId: string;
+  projectId?: string;
   order: number;
 }
-const { projectId, order } = Astro.props;
+const { order } = Astro.props;
 ---
 
-{
-  projectId === 'madrasa' && (
-    <div class="composition-madrasa">
-      <div class="madrasa-grid-lines" />
-      <div class="madrasa-record-box" />
-      <div class="madrasa-index">{String(order).padStart(2, '0')}</div>
-    </div>
-  )
-}
-{
-  projectId === 'parisian-elite' && (
-    <div class="composition-parisian">
-      <div class="parisian-trajectory" />
-      <div class="parisian-waypoint" />
-      <div class="parisian-waypoint alt" />
-    </div>
-  )
-}
+<div class="composition-fallback">
+  <div class="fallback-grid-lines"></div>
+  <div class="fallback-record-box"></div>
+  <div class="fallback-index">{String(order).padStart(2, '0')}</div>
+</div>

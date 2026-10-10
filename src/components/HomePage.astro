@@ -47,7 +47,7 @@ const icons = ['tabler:book-2', 'tabler:stack-2', 'tabler:users'];
   <section id="association" class="oob-section oob-container about-grid">
     <div class="about-grid__heading">
       <p class="eyebrow">{t.about.eyebrow}</p><h2 class="section-heading">{t.about.title}</h2><span
-        class="about-grid__marker"
+        class="section-number"
         aria-hidden="true">01</span
       >
     </div>
@@ -56,28 +56,32 @@ const icons = ['tabler:book-2', 'tabler:stack-2', 'tabler:users'];
   <Features
     id="approach"
     title={t.approach.title}
-    tagline={lang === 'fr' ? 'MÉTHODE / 03' : 'METHOD / 03'}
+    tagline={lang === 'fr' ? '02 / NOTRE DÉMARCHE' : '02 / OUR APPROACH'}
     columns={3}
     items={t.approach.items.map((item, i) => ({ ...item, icon: icons[i] }))}
-  />
+  >
+    <span slot="decoration" class="section-number" aria-hidden="true">02</span>
+  </Features>
   <section class="oob-section oob-container" id="projects">
     <div class="section-topline">
       <div>
-        <p class="eyebrow">02 / {t.nav.projects}</p><h2 class="section-heading">{t.projects.title}</h2><p
-          class="section-description"
-        >
+        <p class="eyebrow">{lang === 'fr' ? '03 / NOS PROJETS' : '03 / OUR PROJECTS'}</p><h2 class="section-heading">
+          {t.projects.title}
+        </h2><p class="section-description">
           {t.projects.description}
         </p>
       </div><a class="text-link" href={listPath(lang)}>{t.projects.viewAll}<span aria-hidden="true">↗︎</span></a>
     </div>
+    <span class="section-number" aria-hidden="true">03</span>
     <ProjectCards projects={projects} lang={lang} />
   </section>
   <section id="contact" class="oob-section dark-section">
+    <span class="section-number" aria-hidden="true">04</span>
     <div class="oob-container contact-grid">
       <div>
-        <p class="eyebrow">03 / {t.nav.contact}</p><h2 class="section-heading">{t.contact.title}</h2><p
-          class="section-description"
-        >
+        <p class="eyebrow">{lang === 'fr' ? '04 / CONTACT' : '04 / CONTACT'}</p><h2 class="section-heading">
+          {t.contact.title}
+        </h2><p class="section-description">
           {t.contact.description}
         </p>
       </div>
