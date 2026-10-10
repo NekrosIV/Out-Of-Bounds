@@ -27,3 +27,8 @@ export async function getTranslation(project: Project) {
     ({ data }) => data.projectId === project.data.projectId
   );
 }
+
+export function projectMediaUrl(src: string) {
+  // A trailing slash lets Astro's dev router handle media paths before Vite's static-file middleware.
+  return import.meta.env.DEV ? `${src}/` : src;
+}
