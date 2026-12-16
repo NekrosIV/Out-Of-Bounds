@@ -1492,8 +1492,7 @@ footer .font-medium {
   padding-block: clamp(3rem, 6vw, 5rem);
   padding-inline: clamp(1rem, 3vw, 3rem);
 }
-.project-detail + section.gallery-section > .section-heading,
-.project-detail + section.gallery-section > oob-gallery {
+.project-detail + section.gallery-section > .gallery-section__inner {
   width: 100%;
   max-width: 70rem;
   margin-inline: auto;

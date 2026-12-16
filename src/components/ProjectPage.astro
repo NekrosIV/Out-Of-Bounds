@@ -79,15 +79,17 @@ if (p.published && translation) alternates.push({ lang: translation.data.lang, p
     </aside>
   </div>
   <section class:list={['oob-section oob-container gallery-section', { 'gallery-section--empty': !p.gallery.length }]}>
-    <h2 class="section-heading">{t.labels.gallery}</h2>{
-      p.gallery.length ? (
-        <Gallery images={p.gallery} lang={p.lang} />
-      ) : (
-        <div class="gallery-empty-state">
-          <p class="empty-state">{t.labels.noImages}</p>
-        </div>
-      )
-    }
+    <div class="gallery-section__inner">
+      <h2 class="section-heading">{t.labels.gallery}</h2>{
+        p.gallery.length ? (
+          <Gallery images={p.gallery} lang={p.lang} />
+        ) : (
+          <div class="gallery-empty-state">
+            <p class="empty-state">{t.labels.noImages}</p>
+          </div>
+        )
+      }
+    </div>
   </section>
   {
     others.length > 0 && (

@@ -104,6 +104,7 @@ try {
         sectionSequence: [...document.querySelectorAll('.eyebrow, #approach p.text-secondary')].map(el => el.textContent.trim()),
         galleryLayout: (() => {
           const section = document.querySelector('.gallery-section');
+          const heading = document.querySelector('.gallery-section > .gallery-section__inner > .section-heading');
           const gallery = document.querySelector('oob-gallery');
           const main = document.querySelector('.gallery-carousel__main');
           const image = document.querySelector('.gallery-carousel__active-img');
@@ -114,7 +115,7 @@ try {
             const rect = element.getBoundingClientRect();
             const style = getComputedStyle(element);
             return {
-              width: rect.width, height: rect.height, maxWidth: style.maxWidth,
+              left: rect.left, width: rect.width, height: rect.height, maxWidth: style.maxWidth,
               paddingLeft: style.paddingLeft, paddingRight: style.paddingRight,
               marginLeft: style.marginLeft, marginRight: style.marginRight,
               display: style.display, gridTemplateColumns: style.gridTemplateColumns,
@@ -123,7 +124,7 @@ try {
             };
           };
           return {
-            section: metrics(section), gallery: metrics(gallery), main: main && metrics(main),
+            section: metrics(section), heading: heading && metrics(heading), gallery: metrics(gallery), main: main && metrics(main),
             image: image && metrics(image), thumbnails: thumbnails && metrics(thumbnails),
             thumbnail: thumbnail && metrics(thumbnail),
             thumbnailsOverflow: thumbnails ? thumbnails.scrollWidth > thumbnails.clientWidth : false
@@ -176,6 +177,10 @@ try {
         assert.equal(report.hasCover, false, 'Masthead should not have a cover image');
         assert.equal(report.hasCardCover, false, 'Cards should not have cover images');
         assert(report.galleryItems > 0, 'Gallery should have items');
+        assert(
+          Math.abs(report.galleryLayout.heading.left - report.galleryLayout.gallery.left) < 1,
+          'gallery heading aligns with the main capture'
+        );
         if (report.width >= 1440) {
           assert(report.galleryLayout.gallery.width >= 1000, 'desktop gallery is at least 1000px wide');
           assert(report.galleryLayout.gallery.width <= 1150, 'desktop gallery remains within the intended maximum');
